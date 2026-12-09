@@ -1,0 +1,9 @@
+const fs=require('fs');
+const c=JSON.parse(fs.readFileSync('/tmp/tools/it_countries.json'));const h=JSON.parse(fs.readFileSync('/tmp/tools/it_hist.json'));
+const all={...c,...h};
+const rules=`const IT_NAMES=${JSON.stringify(all)};
+/* regole generiche per i nomi non presenti nel dizionario */
+const IT_RULES=[[/^Kingdom of (.+)$/,"Regno di $1"],[/^Empire of (.+)$/,"Impero di $1"],[/^Sultanate of (.+)$/,"Sultanato di $1"],[/^Emirate of (.+)$/,"Emirato di $1"],[/^Grand Duchy of (.+)$/,"Granducato di $1"],[/^Duchy of (.+)$/,"Ducato di $1"],[/^Principality of (.+)$/,"Principato di $1"],[/^Republic of (.+)$/,"Repubblica di $1"],[/^Khanate of (.+)$/,"Khanato di $1"],[/^Caliphate of (.+)$/,"Califfato di $1"],[/^County of (.+)$/,"Contea di $1"],[/^(.+) Empire$/,"Impero $1"],[/^(.+) Kingdom$/,"Regno $1"],[/^(.+) Caliphate$/,"Califfato $1"],[/^(.+) Sultanate$/,"Sultanato $1"],[/^(.+) Khanate$/,"Khanato $1"],[/^(.+) Emirates?$/,"Emirato $1"],[/^(.+) Republic$/,"Repubblica $1"],[/^(.+) Confederacy$/,"Confederazione $1"],[/^(.+) Confederation$/,"Confederazione $1"],[/^(.+) [Cc]ulture$/,"cultura $1"],[/^(.+) hunter-gatherers$/,"cacciatori-raccoglitori ($1)"],[/^(.+) [Tt]ribes$/,"tribù $1"],[/^(.+) \\((UK|GB)\\)$/,"$1 (Regno Unito)"],[/^(.+) \\(France\\)$/,"$1 (Francia)"],[/^(.+) \\(Spain\\)$/,"$1 (Spagna)"],[/^(.+) \\(Portugal\\)$/,"$1 (Portogallo)"],[/^(.+) \\(Netherlands\\)$/,"$1 (Paesi Bassi)"],[/^(.+) \\(Italy\\)$/,"$1 (Italia)"],[/^(.+) \\(USA\\)$/,"$1 (Stati Uniti)"],[/^(.+) \\(USSR\\)$/,"$1 (URSS)"],[/^(.+) \\(Belgium\\)$/,"$1 (Belgio)"],[/^(.+) \\(Germany\\)$/,"$1 (Germania)"],[/^(.+) \\(Japan\\)$/,"$1 (Giappone)"],[/^(.+) \\(Denmark\\)$/,"$1 (Danimarca)"]];
+function itName(n){if(!n)return n;if(IT_NAMES[n])return IT_NAMES[n];for(const[r,t]of IT_RULES)if(r.test(n))return n.replace(r,t);return n}
+`;
+fs.writeFileSync('/tmp/site/data/it_names.js',rules);console.log(Object.keys(all).length, fs.statSync('/tmp/site/data/it_names.js').size);
