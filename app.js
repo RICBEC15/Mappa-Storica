@@ -17,7 +17,8 @@ const NONSTATE=/hunter|gatherer|nomad|pastoral|tribes|peoples|cultures?$|culture
 const isState=n=>!!ALIAS[n]||!NONSTATE.test(n);
 const nm=n=>typeof itName==='function'?itName(n):n;
 const relNames=k=>ENTBY[k]?ENTBY[k].al:EXTRA[k]?EXTRA[k]:(NAMES[k]?[k]:[]);
-const relLabel=k=>ENTBY[k]?ENTBY[k].n:k==='urss'?'URSS':k==='ue'?'Unione europea':NAMES[k]?nm(k):String(k).charAt(0).toUpperCase()+String(k).slice(1);
+const nowName=e=>{if(!e)return null;let d;try{d=DY}catch(_){return null}let best=null,ba=-1;for(const a of e.al){const r=(NAMES[a]||[]).find(v=>v[0]===d);if(r&&r[1]>ba){ba=r[1];best=a}}return best?nm(best):null};
+const relLabel=k=>ENTBY[k]?(nowName(ENTBY[k])||ENTBY[k].n):k==='urss'?'URSS':k==='ue'?'Unione europea':NAMES[k]?nm(k):String(k).charAt(0).toUpperCase()+String(k).slice(1);
 /* ---------- dati consegnati dagli altri moduli (data/ext) ---------- */
 const X=window.EXT||{},XY=window.EXTY||{};
 const MAN=X.manifest||{};
@@ -46,7 +47,7 @@ const extYearFiles=y=>[['confini',`data/ext/confini_${y}.js`],['geo',`data/ext/g
 const extLoaded={};
 function loadExtYear(y){const fs=extYearFiles(y).filter(([k])=>!(XY[k]&&XY[k][y]));if(!fs.length)return Promise.resolve();return Promise.all(fs.map(([k,src])=>{const key=src;if(extLoaded[key])return extLoaded[key];return extLoaded[key]=new Promise(res=>{const s=document.createElement('script');s.src=src;s.onload=s.onerror=()=>res();document.body.appendChild(s)})}))}
 
-for(const e of ENT)for(const a of e.al)if(!ALIAS[a])ALIAS[a]=e;
+for(const e of ENT)for(const a of e.al){const o=ALIAS[a];if(!o||e.al.length<o.al.length)ALIAS[a]=e} // a parità vince la prima; altrimenti la scheda più specifica (meno alias)
 
 
 /* ---------- anno e cursore ---------- */
@@ -54,7 +55,7 @@ const SEG=[[0,-4000],[250,-1000],[500,1000],[750,1800],[1000,NOW]];
 const posToYear=p=>{for(let i=1;i<SEG.length;i++)if(p<=SEG[i][0]){const[a,ya]=SEG[i-1],[b,yb]=SEG[i];let y=ya+(p-a)/(b-a)*(yb-ya);const st=y<-1000?50:y<1000?10:y<1800?5:1;return Math.round(y/st)*st}return NOW};
 const yearToPos=y=>{for(let i=1;i<SEG.length;i++)if(y<=SEG[i][1]){const[a,ya]=SEG[i-1],[b,yb]=SEG[i];return a+(y-ya)/(yb-ya)*(b-a)}return 1000};
 const dsYear=y=>{let r=YEARS[0];for(const v of YEARS)if(v<=y)r=v;return r};
-let Y=1500,DY=1500,sel=null,mode='pol';
+let Y=1500,DY=1500,sel=null,mode='pol';let cityShown=0,cityTot=0;
 
 /* ---------- caricamento dati per epoca ---------- */
 const loadYear=y=>new Promise(res=>{if(DATA[y])return res(DATA[y]);(_hbw[y]=_hbw[y]||[]).push(res);if(_hbw[y].length>1)return;const s=document.createElement('script');s.src=`data/w_${y}.js`;s.onerror=()=>res({features:[]});document.body.appendChild(s)});
@@ -162,6 +163,7 @@ function legend(){
   if(mode==='rel')h=sel?`<b>Relazioni di ${esc(sel.ent?sel.ent.n:sel.name)}</b><div><span class="sw" style="background:#ff6b4a"></span>Paese scelto <span class="sw" style="background:#2a9d6f"></span>Alleati <span class="sw" style="background:#d64545"></span>In guerra <span class="sw" style="background:#e9a23b"></span>Tensioni</div>`:`<b>Alleanze e guerre</b><div class="note">Scegli prima un paese con scheda completa.</div>`;
   if(mode==='sog')h=`<b>Controllo diretto e Stati soggetti</b><div><span class="sw" style="background:#ff6b4a"></span>Controllo diretto <span class="sw" style="background:#ffb4a3"></span>Soggetti, colonie, Stati fantoccio</div><div class="note">${sel?'':'Scegli un paese per vedere i suoi soggetti.'}</div>`;
   if(tiles&&!tilesOk&&performance.now()>4500)h+=`<div class="note" style="margin-top:6px">Lo sfondo OpenStreetMap non si carica in questa anteprima: lo vedi aprendo il sito da GitHub o dal tuo computer.</div>`;
+  if($('#tCity').checked&&cityTot>cityShown)h+=`<div class="note" style="margin-top:6px">Città: le ${esc(fmtN(cityShown))} più popolose su ${esc(fmtN(cityTot))}; ingrandisci la mappa per vederne di più.</div>`;
   if($('#tCityAge').checked)h+=`<div style="margin-top:6px"><b>Età delle città</b><div class="bar" style="background:linear-gradient(90deg,${AGEC.join(',')})"></div><div class="row"><span>giovane</span><span>millenaria</span></div></div>`;
   lg.innerHTML=`<details ${legendOpen?'open':''}><summary>Legenda</summary>${h}</details>`;lg.querySelector('details').ontoggle=e=>legendOpen=e.target.open;
 }
@@ -171,7 +173,7 @@ function labels(){
   for(const[n,f]of Object.entries(big)){const tot=areaAt([n],DY);if(tot<th)continue;const b=bboxOf([f]);
     L.tooltip({permanent:true,direction:'center',className:'lbl',interactive:false}).setLatLng([(b[1]+b[3])/2,(b[0]+b[2])/2]).setContent(esc(nm(n))).addTo(lblLayer)}
 }
-map.on('zoomend',labels);
+map.on('zoomend',labels);map.on('zoomend',drawCities);
 function drawPol(){
   const g=DATA[DY];if(!g)return;denCache={};RS=relSets();
   if(polLayer)map.removeLayer(polLayer);
@@ -182,10 +184,15 @@ function drawPol(){
 }
 function restyle(){drawRaster();if(polLayer){RS=relSets();polLayer.setStyle(styleF)}legend()}
 function drawCities(){
-  cityLayer.clearLayers();if(!$('#tCity').checked)return;const byAge=$('#tCityAge').checked;
-  for(const c of CITIES){const p=cityPop(c,Y);if(p===undefined)continue;const age=Y-c[3];
-    const col=byAge?AGEC[ageBucket(age)]:'#1d3a40';const r=p?Math.min(26,3+Math.sqrt(p)*.35):3;
+  cityLayer.clearLayers();cityShown=0;if(!$('#tCity').checked){legend();return}const byAge=$('#tCityAge').checked;
+  // con migliaia di città: a scala mondiale solo le più popolose, le altre compaiono ingrandendo
+  const z=map.getZoom(),lim=z<=2?40:z===3?90:z===4?180:z===5?400:z===6?900:1e9;
+  const list=[];for(const c of CITIES){const p=cityPop(c,Y);if(p===undefined||(!p&&z<6))continue;list.push([c,p])}
+  list.sort((a,b)=>(b[1]||0)-(a[1]||0));cityTot=list.length;
+  for(const [c,p] of list.slice(0,lim)){const age=Y-c[3];cityShown++;
+    const col=byAge?AGEC[ageBucket(age)]:'#1d3a40';const r=p?Math.min(24,2.5+Math.sqrt(p)*.3):2.5;
     L.circleMarker([c[1],c[2]],{radius:r,color:'#fff',weight:1.2,fillColor:col,fillOpacity:p?.85:.4}).bindTooltip(`<b>${esc(c[0])}</b><br>${p?'circa '+esc(fmtN(Math.round(p/ (p>100?10:1))*(p>100?10:1)))+' mila abitanti':'popolazione non nota'}<br>fondata ${esc(fmtY(c[3]))} · età ${esc(fmtN(age))} anni`).on('click',()=>citySel(c)).addTo(cityLayer)}
+  legend();
 }
 function drawRoutes(){
   routeLayer.clearLayers();if(!$('#tRoute').checked)return;
@@ -246,7 +253,9 @@ const active=(x,y)=>x&&(x.da==null||x.da<=y)&&(x.a==null||y<=x.a);
 const yShort=y=>y<0?`${-y} a.C.`:String(y);
 const yrs=(da,a)=>da==null?'':a==null?`dal ${fmtY(da)}`:da===a?fmtY(da):`${fmtY(da)} – ${fmtY(a)}`;
 const sumOr=(rows,k)=>{let s=0,n=0;for(const r of rows){if(r[k]==null)return null;s+=r[k];n++}return n?s:null};
-const refLabel=k=>ENTBY[k]?ENTBY[k].n:NAMES[k]?nm(k):relLabel(k);
+const refLabel=k=>ENTBY[k]?(nowName(ENTBY[k])||ENTBY[k].n):NAMES[k]?nm(k):relLabel(k);
+// testo sull'economia della macro-regione per l'epoca (vale per ogni territorio della mappa)
+function regEco(rows){const R=X.economia_regioni;if(!R||!rows||!rows.length)return null;const rg=R.regioni[rows[0].regione];if(!rg)return null;const i=R.epoche.findIndex(p=>Y>=p.da&&Y<p.a);const t=i>=0&&rg.testi&&rg.testi[i];return t?{t,fonte:`Quadro regionale: ${rg.nome}, ${R.epoche[i].nome}`}:null}
 function vmOf(s){
   const e=s.ent,names=namesOf(s),ep=e?epochOf(e,Y):null,epN=e?nearEpoch(e,Y,tolOf(Y)):null,ai=s.ai,P=e&&e.pol,v={fonti:[],aiUsed:false};
   // popolazione e PIL: 1) confini dell'istantanea  2) serie storiche  3) schede curate  4) Claude
@@ -268,12 +277,12 @@ function vmOf(s){
   if(P&&P.capi&&P.capi.length){let cur=P.capi.filter(c=>active(c,Y));let note='';if(!cur.length){const prev=P.capi.filter(c=>c.da!=null&&c.da<=Y).sort((a,b)=>b.da-a.da).slice(0,2);if(prev.length&&Y-(prev[0].a??prev[0].da)<tolOf(Y)){cur=prev;note=`ultimi prima del ${fmtY(Y)}`}}
     if(cur.length)v.capi={l:cur.slice(0,8).map(fmtCapo),note}}
   if(!v.capi&&epN&&epN.capi)v.capi={l:epN.capi};if(!v.capi&&ai&&ai.capi&&ai.capi.length){v.capi={l:ai.capi,ia:true};v.aiUsed=true}
-  if(P&&P.persone&&P.persone.length){const al=P.persone.filter(p=>p.nascita!=null&&p.nascita<=Y&&Y<=(p.morte??p.nascita+70)).sort((a,b)=>(b.importanza||1)-(a.importanza||1));
+  if(P&&P.persone&&P.persone.length){const al=P.persone.filter(p=>p.nascita!=null&&p.nascita+22<=Y&&Y<=(p.morte??p.nascita+85)).sort((a,b)=>(b.importanza||1)-(a.importanza||1));
     const near=al.length?al:P.persone.filter(p=>p.nascita!=null&&Math.abs((p.nascita+30)-Y)<=Math.max(40,tolOf(Y)/2)).sort((a,b)=>(b.importanza||1)-(a.importanza||1));
-    if(near.length)v.pers={l:near.slice(0,12).map(p=>`${p.nome}${p.ruolo?', '+p.ruolo:''}${p.nascita!=null?' ('+yShort(p.nascita)+(p.morte!=null?'–'+yShort(p.morte):'')+')':''}`)}}
+    if(near.length)v.pers={l:near.slice(0,12).map(p=>`${p.nome}${p.ruolo?', '+p.ruolo:''}${p.nascita!=null?' ('+(p.morte!=null?yShort(p.nascita)+'–'+yShort(p.morte):'n. '+yShort(p.nascita))+')':''}`)}}
   if(!v.pers&&epN&&epN.pers&&epN.pers.length)v.pers={l:epN.pers};if(!v.pers&&ai&&ai.persone&&ai.persone.length){v.pers={l:ai.persone,ia:true};v.aiUsed=true}
   // economia
-  const erow=e&&pickRow(e.eco,Y,r=>!!r.economia);v.eco=erow?{t:erow.economia,fonte:erow.fonte}:epN&&epN.eco?{t:epN.eco}:ai&&ai.economia?{t:ai.economia,ia:true}:null;
+  const erow=e&&pickRow(e.eco,Y,r=>!!r.economia);v.eco=erow?{t:erow.economia}:epN&&epN.eco?{t:epN.eco}:regEco(crow)||(ai&&ai.economia?{t:ai.economia,ia:true}:null);
   v.com=(epN&&epN.com)||(ai&&ai.commercio)||[];
   // relazioni
   v.rel={all:[],gue:[],ten:[],fan:[],dip:[]};
@@ -350,7 +359,7 @@ function renderPanel(){
   const L2=(x,empty='Nessun dato per quest\'epoca.')=>x&&x.l&&x.l.length?`${x.note?`<p class="note">${esc(x.note)}</p>`:''}${list(x.l)}${x.ia?'<span class="badge b-ia">Generato da IA, da verificare</span>':''}`:`<p class="note">${empty}</p>`;
   h+=`<div class="sec"><h3>Capi di Stato</h3>${L2(v.capi)}</div>`;
   h+=`<div class="sec"><h3>Generali e persone più importanti</h3>${L2(v.pers)}</div>`;
-  h+=`<div class="sec"><h3>Su cosa si basa l'economia</h3>${v.eco?`<p>${esc(v.eco.t)}</p>${v.eco.ia?'<span class="badge b-ia">Generato da IA, da verificare</span>':''}`:'<p class="note">Nessun dato per quest\'epoca.</p>'}<h3 style="font-size:15px">Vie di commercio</h3>${v.com.length?list(v.com):'<p class="note">Vedi le vie attive sulla mappa e nella scheda "Il mondo nell\'anno".</p>'}</div>`;
+  h+=`<div class="sec"><h3>Su cosa si basa l'economia</h3>${v.eco?`<p>${esc(v.eco.t)}</p>${v.eco.fonte?`<p class="note">${esc(v.eco.fonte)}</p>`:''}${v.eco.ia?'<span class="badge b-ia">Generato da IA, da verificare</span>':''}`:'<p class="note">Nessun dato per quest\'epoca.</p>'}<h3 style="font-size:15px">Vie di commercio</h3>${v.com.length?list(v.com):'<p class="note">Vedi le vie attive sulla mappa e nella scheda "Il mondo nell\'anno".</p>'}</div>`;
   const rc=(a,cls)=>a.length?`<div class="chips">${a.map(r=>`<span class="chip ${cls}" title="${esc(r.nota||'')}">${esc(refLabel(r.k))}</span>`).join('')}</div>`:'<span class="note">nessuno noto</span>';
   h+=`<div class="sec"><h3>Alleanze, guerre e rapporti</h3><p class="note">Alleati</p>${rc(v.rel.all,'c-all')}<p class="note">In guerra con</p>${rc(v.rel.gue,'c-gue')}<p class="note">Brutti rapporti</p>${rc(v.rel.ten,'c-ten')}<div class="row"><button class="btn alt" id="relbtn">Mostra sulla mappa</button></div></div>`;
   h+=`<div class="sec"><h3>Guerre più importanti</h3>${L2(v.guerre,'Nessuna guerra nota intorno a quest\'anno.')}${v.guerreTop&&v.guerreTop.length?`<details><summary class="note">Le guerre più importanti di tutta la sua storia</summary>${list(v.guerreTop)}</details>`:''}</div>`;

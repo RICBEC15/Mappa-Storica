@@ -30,6 +30,8 @@ if(conf&&typeof conf==='object'){for(const[y,rows]of Object.entries(conf)){const
   fs.writeFileSync(path.join(OUT,`confini_${yy}.js`),`EXTYEAR("confini",${yy},${JSON.stringify(rows)});`);MAN.confini.push(yy)}info.push(`popolazione/PIL per confini: ${MAN.confini.length} istantanee`)}
 for(const f of ls(E)){const m=f.match(/^densita_(-?\d+)\.png$/);if(m){fs.copyFileSync(path.join(E,f),path.join(OUT,f));MAN.densita.push(+m[1])}}
 if(MAN.densita.length)info.push(`griglie di densità: ${MAN.densita.length}`);
+const reg=fs.existsSync(path.join(E,'economia_regioni.json'))?readJSON(path.join(E,'economia_regioni.json')):null;
+if(reg&&reg.regioni&&Array.isArray(reg.epoche)){X.economia_regioni={epoche:reg.epoche,regioni:reg.regioni};info.push(`economia per regione: ${Object.keys(reg.regioni).length} regioni × ${reg.epoche.length} epoche`)}
 const leg=fs.existsSync(path.join(E,'densita_legenda.json'))?readJSON(path.join(E,'densita_legenda.json')):null;if(Array.isArray(leg))X.densita_legenda=leg;
 // politica
 const P=path.join(IN,'politica');

@@ -32,7 +32,14 @@ Se un giorno GitHub Pages risultasse spento: **Settings → Pages → Source: De
 | Popolazione entro i confini di ogni epoca | HYDE 3.3 (griglia 5'), sommata dentro i confini storici | CC BY 4.0 |
 | PIL e PIL pro capite | Maddison Project Database 2023 (dollari internazionali 2011, pesati sui paesi attuali compresi nei confini); A. Maddison, *Contours of the World Economy* (dollari 1990) per le schede | CC BY 4.0 |
 | Popolazione antica | Scheidel, Friesen, McEvedy & Jones e la bibliografia di ogni scheda | — |
-| Città | Chandler (1987), Modelski (2003), Reba et al. (2016), ONU World Urbanization Prospects | — |
+| Città (1.798, popolazione per epoca) | Chandler (1987), Modelski (2003), Reba et al. (2016), ONU World Urbanization Prospects | — |
+| Guerre e guerre civili 1816–2007 | Correlates of War, Inter-State War v4.0 e Intra-State War v4.1 | libera, con citazione |
+| Alleanze 1815–2018 | ATOP 5.1 (Leeds et al.) | libera, con citazione |
+| Rivalità e tensioni 1494–2010 | Thompson & Dreyer, *Handbook of International Rivalries* (2011) | con citazione |
+| Esercito 1816–2016 | COW National Material Capabilities 6.0 | libera, con citazione |
+| Capi di governo effettivi 1875–2021 | Archigos 4.1 e REIGN | con citazione |
+| Personaggi di tutte le epoche | Pantheon 2025 (Yu et al.) | CC BY 4.0 |
+| Economia per regione ed epoca | testi di sintesi del progetto | — |
 
 Livelli di affidabilità mostrati nel sito: **alta** (statistiche ufficiali), **media** (ricostruzioni 1820–1950), **bassa** (stime 1000–1820), **molto bassa** (antichità, ordini di grandezza), **calcolata** (ricavata dai confini: superfici, massima espansione, età nel dataset).
 
@@ -48,13 +55,15 @@ data/entities.js      schede curate dei paesi (dati per epoca, fonti, affidabili
 data/cities.js        città con popolazione per epoca, vie di commercio
 data/topics.js        argomenti pronti per le slide (guerre e crisi)
 data/it_names.js      traduzione italiana dei nomi degli Stati
-data/ext/             dati aggiuntivi (popolazione e PIL per confini, capi, guerre, geografia, slide) generati da strumenti/pack_ext.js
+data/ext/             dati aggiuntivi caricati dal sito (popolazione e PIL per confini, capi, guerre, geografia, slide) generati da strumenti/pack_ext.js
 docs/SCHEMA_DATI.md   formato per aggiungere nuovi dati
+dati/                 dati raccolti, in JSON leggibile (economia: popolazione e PIL per confini, serie per Stato, città, paesi attuali, economia per regione; politica: capi, personaggi, guerre, alleanze, tensioni, eserciti, con README e script)
 strumenti/            script usati per preparare i dati
 ```
 
 ## Limiti
 
-- Le schede complete sono 28; per gli altri Stati la scheda mostra i dati calcolati dai confini.
+- Schede curate a mano: 28. Dati politici per 582 Stati e serie economiche per 228; per tutti i territori della mappa ci sono popolazione, PIL (dove Maddison copre almeno il 70% della popolazione) e un testo sull'economia della regione.
+- Capi di Stato solo dal 1875 e guerre e alleanze solo dal 1816 per gli Stati senza scheda curata: i periodi precedenti arrivano con le prossime consegne.
 - I confini dell'antichità sono approssimati, e il dataset si ferma al 2012 (per gli anni successivi mostra il 2012).
 - PIL e popolazione prima del 1820 sono stime con margini di errore ampi: il sito lo indica accanto a ogni numero.
