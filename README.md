@@ -65,5 +65,6 @@ strumenti/            script usati per preparare i dati
 
 - Schede curate a mano: 28. Dati politici per 582 Stati e serie economiche per 228; per tutti i territori della mappa ci sono popolazione, PIL (dove Maddison copre almeno il 70% della popolazione) e un testo sull'economia della regione.
 - Capi di Stato solo dal 1875 e guerre e alleanze solo dal 1816 per gli Stati senza scheda curata: i periodi precedenti arrivano con le prossime consegne.
+- Due errori del dataset dei confini sono corretti dal sito: l'URSS doppia nel 1920 (superficie raddoppiata) e la Cina dei Ming chiamata "Great Khanate" nel 1400.
 - I confini dell'antichità sono approssimati, e il dataset si ferma al 2012 (per gli anni successivi mostra il 2012).
 - PIL e popolazione prima del 1820 sono stime con margini di errore ampi: il sito lo indica accanto a ogni numero.

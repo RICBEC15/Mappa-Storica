@@ -65,6 +65,32 @@ for f in sorted(glob.glob(os.path.join(CURATI, '*.json'))):
                 c[k] = v
 
 
+# chiavi dei file curati che sono nomi dei confini: le porto sull'id della loro entità
+for k in list(curati):
+    if k in ENT:
+        continue
+    if k in alias2id:
+        tgt = alias2id[k]
+    elif k in NOMI:
+        tgt = slug(k)
+        while tgt in ENT and k not in ENT[tgt]['alias']:
+            tgt += '_'
+        e = ENT.setdefault(tgt, {'id': tgt, 'nome': IT_NAMES.get(k, k), 'alias': []})
+        if k not in e['alias']:
+            e['alias'].append(k)
+        alias2id[k] = tgt
+    else:
+        print('dato curato senza Stato, ignorato:', k)
+        del curati[k]
+        continue
+    c = curati.setdefault(tgt, {})
+    for campo, v in curati.pop(k).items():
+        if isinstance(v, list):
+            c.setdefault(campo, []).extend(v)
+        else:
+            c[campo] = v
+
+
 def imp(h):
     return 3 if h >= 80 else 2 if h >= 66 else 1
 
@@ -109,7 +135,7 @@ for i, e in ENT.items():
     for k in ('guerre', 'relazioni', 'esercito'):
         rec[k].extend(c.get(k, []))
     if c:
-        rec['fonti'].append('Correlates of War (guerre 1816-2007, NMC 6.0), ATOP 5.1, Thompson & Dreyer 2011')
+        rec['fonti'].append('Correlates of War (guerre 1816-2007, NMC 7.0, eserciti 1816-2022), ATOP 5.1, Thompson & Dreyer 2011')
     if i in capi:
         rec['capi'].extend(capi[i])
         rec['fonti'].append('Archigos 4.1 e REIGN 2021 (leader effettivi 1875-2021)')
@@ -125,9 +151,17 @@ for i, e in ENT.items():
                 rec[k].extend(v)
         else:
             rec[k] = v
+    for r in rec['relazioni']:
+        if r.get('con') not in ENT and r.get('con') in alias2id:
+            r['con'] = alias2id[r['con']]
     for k in ('capi', 'guerre', 'relazioni', 'capitali', 'bandiere'):
         rec[k].sort(key=lambda x: (x.get('da') if x.get('da') is not None else -99999))
     rec['esercito'].sort(key=lambda x: x['anno'])
+    rec['primati'].sort(key=lambda x: x['anno'] if x.get('anno') is not None else -99999)
+    if any(p.get('tipo') in ('invenzione', 'record') for p in rec['primati']):
+        rec['fonti'].append('Primati e invenzioni: sintesi curata da opere di consultazione')
+    if any(p.get('tipo') not in ('invenzione', 'record') for p in rec['primati']):
+        rec['fonti'].append('Primati mondiali calcolati dai dati del progetto (confini, popolazione, PIL, città, COW NMC)')
     vuoto = not any(rec[k] for k in ('capi', 'persone', 'esercito', 'guerre', 'relazioni', 'primati', 'capitali', 'bandiere'))
     if vuoto and i not in SITE_IDS:
         continue

@@ -31,12 +31,14 @@ function ensureEnt(id,nome,alias){if(!id)return null;let e=ENTBY[id];if(!e){e={i
   for(const[k,g]of Object.entries(X.geografia_oggi||{})){for(const a of g.alias||[])GEO_BY_NAME[a]={...g,iso:k};if(ENTBY[k])ENTBY[k].geo=g}
   for(const e of ENT){if(e.da==null){const ys=(e.al||[]).flatMap(a=>(NAMES[a]||[]).map(r=>r[0]));const se=(e.eco||[]).map(r=>r.anno);const all=[...ys,...se];e.da=all.length?Math.min(...all):null;e.daCalc=true}if(!e.ep)e.ep=[]}
   // città
-  if(Array.isArray(X.citta)){const idx={};CITIES.forEach((c,i)=>idx[normK(c[0])]=i);
+  if(Array.isArray(X.citta)){const idx={};const put=(n,i)=>{if(n)(idx[normK(n)]=idx[normK(n)]||[]).push(i)};CITIES.forEach((c,i)=>put(c[0],i));
+    // stessa città solo se il nome coincide E la posizione è vicina (Menfi in Egitto non è Memphis nel Tennessee)
+    const near=(c,n)=>(idx[normK(n||'')]||[]).find(i=>Math.abs(CITIES[i][1]-c.lat)<1.5&&Math.abs(CITIES[i][2]-c.lon)<1.5);
     for(const c of X.citta){if(c.lat==null||c.lon==null||!c.nome)continue;const pops=(c.pop||[]).filter(r=>Array.isArray(r)&&r[1]!=null).sort((a,b)=>a[0]-b[0]);
-      const k=idx[normK(c.nome)]??idx[normK(c.nome_en)];const old=k!=null?CITIES[k]:null;
+      const k=near(c,c.nome)??near(c,c.nome_en);const old=k!=null?CITIES[k]:null;
       let fond=c.fondazione,att=false;if(fond==null){if(old&&!(old[5]&&old[5].att)){fond=old[3]}else{fond=c.attestata_dal??(pops[0]?pops[0][0]:null);att=true}}
       if(fond==null)continue;const rec=[c.nome,+c.lat,+c.lon,fond,pops,{aff:c.aff,fonte:c.fonte,paese:c.paese,att}];
-      if(k!=null)CITIES[k]=rec;else{idx[normK(c.nome)]=CITIES.length;CITIES.push(rec)}}}
+      if(k!=null)CITIES[k]=rec;else{put(c.nome,CITIES.length);put(c.nome_en,CITIES.length);CITIES.push(rec)}}}
   // vie di commercio
   if(X.vie&&Array.isArray(X.vie.features)){const PAL=['#d4a017','#1f77b4','#a0522d','#7b2d8b','#2a9d8f','#c0504d','#4b6cb7','#8b0000','#e76f51','#5d8aa8'];const have=new Set(ROUTES.map(r=>normK(r[0])));let i=0;
     const fresh=[];for(const f of X.vie.features){const p=f.properties||{},g=f.geometry;if(!g)continue;const lines=g.type==='LineString'?[g.coordinates]:g.type==='MultiLineString'?g.coordinates:[];if(!lines.length)continue;
@@ -104,7 +106,7 @@ function yearsPresent(names){const s=new Set();for(const n of names)for(const r 
 function runStart(name,y){const ys=new Set((NAMES[name]||[]).map(r=>r[0]));let i=YEARS.indexOf(y);if(!ys.has(y))return null;while(i>0&&ys.has(YEARS[i-1]))i--;return YEARS[i]}
 function epochOf(e,y){if(!e||!e.ep)return null;let r=null;for(const p of e.ep)if(p.a<=y)r=p;return r||e.ep[0]}
 function nearEpoch(e,y,tol=200){const p=epochOf(e,y);return p&&Math.abs(p.a-y)<=tol?p:null}
-function cityPop(c,y){if(y<c[3])return undefined;const s=c[4];if(!s.length)return null;if(y<s[0][0])return null;const last=s[s.length-1];if(y>last[0])return (last[0]>=1950||y-last[0]<150)?last[1]:undefined;for(let i=1;i<s.length;i++)if(y<=s[i][0]){const[a,pa]=s[i-1],[b,pb]=s[i];const t=(y-a)/(b-a);return pa*Math.pow(pb/pa,t)}return last[1]}
+function cityPop(c,y){if(y<c[3])return undefined;const s=c[4];if(!s.length)return null;if(y<s[0][0])return null;const last=s[s.length-1];if(y>last[0])return (last[0]>=1950||y-last[0]<150)?last[1]:undefined;for(let i=1;i<s.length;i++)if(y<=s[i][0]){const[a,pa]=s[i-1],[b,pb]=s[i];if(b-a>600&&y-a>150&&b-y>150)return null;const t=(y-a)/(b-a);return pa*Math.pow(pb/pa,t)}return last[1]}
 const WPOP=[[-4000,7],[-3000,14],[-2000,27],[-1000,50],[-500,100],[1,200],[500,210],[1000,275],[1200,400],[1300,430],[1400,350],[1500,450],[1600,550],[1700,610],[1800,980],[1850,1260],[1900,1650],[1950,2520],[2000,6140],[2026,8200]];
 function worldPop(y){for(let i=1;i<WPOP.length;i++)if(y<=WPOP[i][0]){const[a,pa]=WPOP[i-1],[b,pb]=WPOP[i];return pa*Math.pow(pb/pa,(y-a)/(b-a))}return 8200}
 
@@ -255,6 +257,11 @@ const yrs=(da,a)=>da==null?'':a==null?`dal ${fmtY(da)}`:da===a?fmtY(da):`${fmtY(
 const sumOr=(rows,k)=>{let s=0,n=0;for(const r of rows){if(r[k]==null)return null;s+=r[k];n++}return n?s:null};
 const refLabel=k=>ENTBY[k]?(nowName(ENTBY[k])||ENTBY[k].n):NAMES[k]?nm(k):relLabel(k);
 // testo sull'economia della macro-regione per l'epoca (vale per ogni territorio della mappa)
+// un primato vale dal suo anno (o dall'intervallo "record mantenuto dal X al Y") con un margine che cresce andando indietro nel tempo
+function primActive(p,y){if(p.anno==null)return true;const m=String(p.testo||'').match(/mantenuto dal (-?\d+) al (-?\d+)/);const da=m?Math.min(+m[1],p.anno):p.anno,a=m?Math.max(+m[2],p.anno):p.anno;const wb=y<0?tolOf(y)/2:y<1500?50:10,wa=y<1800?Math.max(50,tolOf(y)/2):25;return y>=da-wb&&y<=a+wa}
+// tra più voci dello stesso record (stesso tipo e stesso intervallo) tiene la più recente fino all'anno scelto
+function primPick(list,y){const g=new Map();for(const p of list){const m=String(p.testo||'').match(/mantenuto dal (-?\d+) al (-?\d+)/);const k=m?(p.tipo||'')+'|'+m[1]+'|'+m[2]:'#'+g.size+p.testo;const o=g.get(k);if(!o||(p.anno<=y&&(o.anno>y||p.anno>o.anno))||(o.anno>y&&p.anno<o.anno))g.set(k,p)}return [...g.values()].sort((a,b)=>(a.anno??0)-(b.anno??0))}
+const nameAt=(e,y)=>{const d=dsYear(Math.min(Math.max(y,-4000),NOW));let best=null,ba=-1;for(const a of e.al){const r=(NAMES[a]||[]).find(v=>v[0]===d);if(r&&r[1]>ba){ba=r[1];best=a}}return best?nm(best):e.n};
 function regEco(rows){const R=X.economia_regioni;if(!R||!rows||!rows.length)return null;const rg=R.regioni[rows[0].regione];if(!rg)return null;const i=R.epoche.findIndex(p=>Y>=p.da&&Y<p.a);const t=i>=0&&rg.testi&&rg.testi[i];return t?{t,fonte:`Quadro regionale: ${rg.nome}, ${R.epoche[i].nome}`}:null}
 function vmOf(s){
   const e=s.ent,names=namesOf(s),ep=e?epochOf(e,Y):null,epN=e?nearEpoch(e,Y,tolOf(Y)):null,ai=s.ai,P=e&&e.pol,v={fonti:[],aiUsed:false};
@@ -298,7 +305,7 @@ function vmOf(s){
     v.guerre={l:win.slice(0,10).map(fmtW)};v.guerreTop=P.guerre.filter(w=>(w.importanza||1)>=3).sort((a,b)=>a.da-b.da).slice(0,12).map(fmtW)}
   if((!v.guerre||!v.guerre.l.length)&&epN&&epN.guerre&&epN.guerre.length)v.guerre={l:epN.guerre};if((!v.guerre||!v.guerre.l.length)&&ai&&ai.guerre&&ai.guerre.length){v.guerre={l:ai.guerre,ia:true};v.aiUsed=true}
   // primati
-  const pr=P&&(P.primati||[]).filter(p=>p.anno==null||Math.abs(p.anno-Y)<=Math.max(50,tolOf(Y)/2));v.prim=pr&&pr.length?{l:pr.map(p=>(p.anno!=null?fmtY(p.anno)+': ':'')+p.testo)}:epN&&epN.prim&&epN.prim.length?{l:epN.prim}:ai&&ai.primati&&ai.primati.length?{l:ai.primati,ia:true}:null;
+  const pr=P&&primPick((P.primati||[]).filter(p=>primActive(p,Y)),Y);v.prim=pr&&pr.length?{l:pr.map(p=>(p.anno!=null?fmtY(p.anno)+': ':'')+p.testo)}:epN&&epN.prim&&epN.prim.length?{l:epN.prim}:ai&&ai.primati&&ai.primati.length?{l:ai.primati,ia:true}:null;
   // capitali e bandiera
   const caps=P&&(P.capitali||[]).filter(c=>active(c,Y));v.cap=caps&&caps.length?caps.map(c=>c.nome).join(', '):e&&e.cap?e.cap:null;
   const fl=P&&(P.bandiere||[]).filter(b=>active(b,Y));v.flag=fl&&fl.length?{svg:fl[fl.length-1].svg,desc:fl[fl.length-1].descrizione}:e&&e.fl?{spec:e.fl}:null;
@@ -426,7 +433,7 @@ function renderWorld(){
   ${cPop[0]?`<li>Stato più popoloso: <b>${esc(nm(cPop[0][0]))}</b> (${esc(fmtN(cPop[0][1].pop_mln))} mln, HYDE)</li>`:''}
   ${!cGdp[0]&&eco[0]?`<li>Economia più grande tra le schede: <b>${esc(eco[0][0].n)}</b> (${esc(fmtN(eco[0][1].pil))} mld $ 1990, epoca ${esc(fmtY(eco[0][1].a))})</li>`:''}
   ${!cPc[0]&&pcs[0]?`<li>Reddito pro capite più alto tra le schede: <b>${esc(pcs[0][0].n)}</b> (${esc(fmtN(pcs[0][1].pc))} $)</li>`:''}
-  ${ENT.flatMap(e=>{const p=nearEpoch(e,Y,60);return p?(p.prim||[]).map(x=>`<li>${esc(e.n)}: ${esc(x)}</li>`):[]}).slice(0,8).join('')}</ul></div>
+  ${[...new Set([...ENT.flatMap(e=>((e.pol&&e.pol.primati)||[]).filter(p=>p.anno!=null&&/record|invenzione|esercito/.test(p.tipo||'record')&&primActive(p,Y)).map(p=>`<li>${esc(nameAt(e,p.anno))}, ${esc(fmtY(p.anno))}: ${esc(p.testo)}</li>`)),...ENT.flatMap(e=>{const p=nearEpoch(e,Y,60);return p?(p.prim||[]).map(x=>`<li>${esc(e.n)}: ${esc(x)}</li>`):[]})])].slice(0,12).join('')}</ul></div>
   <div class="sec"><h3>Stati più estesi (controllo diretto)</h3><p class="note">Esclusi popoli e culture senza Stato.</p><table class="t2">${top(dir).map(fx).join('')}</table></div>
   <div class="sec"><h3>Città più popolose</h3><table class="t2">${cts.map(([c,p])=>`<tr><td>${esc(c[0])}</td><td class="n">≈ ${esc(fmtN(p>100?Math.round(p/10)*10:Math.round(p)))} mila</td></tr>`).join('')||'<tr><td class="note">Nessun dato</td></tr>'}</table></div>
   ${cPop.length?`<div class="sec"><h3>Stati più popolosi</h3><table class="t2">${cPop.map(([n,r])=>`<tr><td><button class="chip" data-sel="${esc(n)}">${esc(nm(n))}</button></td><td class="n">${esc(fmtPop(r.pop_mln))}</td></tr>`).join('')}</table><p class="note">Popolazione HYDE entro i confini del ${esc(fmtY(DY))}.</p></div>`:''}

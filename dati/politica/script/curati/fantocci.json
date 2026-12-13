@@ -1,0 +1,1270 @@
+{
+"roma": {
+"relazioni": [
+{
+"con": "Numidia",
+"tipo": "fantoccio",
+"da": -201,
+"a": -46,
+"nota": "regno cliente di Roma",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "Mauretania",
+"tipo": "fantoccio",
+"da": -25,
+"a": 40,
+"nota": "regno cliente di Roma (Giuba II e Tolomeo)",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "Nabatean Kingdom",
+"tipo": "fantoccio",
+"da": -63,
+"a": 106,
+"nota": "regno cliente di Roma",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "Bosporan Kingdom",
+"tipo": "fantoccio",
+"da": -63,
+"a": 341,
+"nota": "regno cliente di Roma",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "Cappadocia",
+"tipo": "fantoccio",
+"da": -95,
+"a": 17,
+"nota": "regno cliente di Roma",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"Numidia": {
+"relazioni": [
+{
+"con": "roma",
+"tipo": "dipendenza",
+"da": -201,
+"a": -46,
+"nota": "regno cliente di Roma",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"Mauretania": {
+"relazioni": [
+{
+"con": "roma",
+"tipo": "dipendenza",
+"da": -25,
+"a": 40,
+"nota": "regno cliente di Roma (Giuba II e Tolomeo)",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"Nabatean Kingdom": {
+"relazioni": [
+{
+"con": "roma",
+"tipo": "dipendenza",
+"da": -63,
+"a": 106,
+"nota": "regno cliente di Roma",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"Bosporan Kingdom": {
+"relazioni": [
+{
+"con": "roma",
+"tipo": "dipendenza",
+"da": -63,
+"a": 341,
+"nota": "regno cliente di Roma",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"Cappadocia": {
+"relazioni": [
+{
+"con": "roma",
+"tipo": "dipendenza",
+"da": -95,
+"a": 17,
+"nota": "regno cliente di Roma",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"mongoli": {
+"relazioni": [
+{
+"con": "russia",
+"tipo": "fantoccio",
+"da": 1240,
+"a": 1480,
+"nota": "principati russi tributari dell'Orda d'Oro (giogo tartaro)",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "corea",
+"tipo": "fantoccio",
+"da": 1270,
+"a": 1356,
+"nota": "Goryeo vassallo della dinastia Yuan",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "russia",
+"tipo": "dipendenza",
+"da": 1924,
+"a": 1990,
+"nota": "Repubblica popolare mongola, satellite sovietico",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"russia": {
+"relazioni": [
+{
+"con": "mongoli",
+"tipo": "dipendenza",
+"da": 1240,
+"a": 1480,
+"nota": "principati russi tributari dell'Orda d'Oro (giogo tartaro)",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "Bokhara Khanate",
+"tipo": "fantoccio",
+"da": 1873,
+"a": 1920,
+"nota": "protettorato russo",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "Khiva Khanate",
+"tipo": "fantoccio",
+"da": 1873,
+"a": 1920,
+"nota": "protettorato russo",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "mongoli",
+"tipo": "fantoccio",
+"da": 1924,
+"a": 1990,
+"nota": "Repubblica popolare mongola, satellite sovietico",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "pol",
+"tipo": "fantoccio",
+"da": 1945,
+"a": 1989,
+"nota": "Stato satellite del blocco sovietico",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "bgr",
+"tipo": "fantoccio",
+"da": 1946,
+"a": 1989,
+"nota": "Stato satellite del blocco sovietico",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "alb",
+"tipo": "fantoccio",
+"da": 1946,
+"a": 1961,
+"nota": "Stato satellite del blocco sovietico fino alla rottura del 1961",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "rou",
+"tipo": "fantoccio",
+"da": 1947,
+"a": 1989,
+"nota": "Stato satellite del blocco sovietico",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "cecoslovacchia",
+"tipo": "fantoccio",
+"da": 1948,
+"a": 1989,
+"nota": "Stato satellite del blocco sovietico",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "hun",
+"tipo": "fantoccio",
+"da": 1949,
+"a": 1989,
+"nota": "Stato satellite del blocco sovietico",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "germaniaest",
+"tipo": "fantoccio",
+"da": 1949,
+"a": 1990,
+"nota": "Stato satellite del blocco sovietico",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "afg",
+"tipo": "fantoccio",
+"da": 1979,
+"a": 1989,
+"nota": "governo sostenuto dall'occupazione sovietica",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"corea": {
+"relazioni": [
+{
+"con": "mongoli",
+"tipo": "dipendenza",
+"da": 1270,
+"a": 1356,
+"nota": "Goryeo vassallo della dinastia Yuan",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "cina",
+"tipo": "dipendenza",
+"da": 1637,
+"a": 1895,
+"nota": "Joseon, Stato tributario della dinastia Qing",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "giappone",
+"tipo": "dipendenza",
+"da": 1905,
+"a": 1910,
+"nota": "protettorato giapponese, poi annessione",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"cina": {
+"relazioni": [
+{
+"con": "corea",
+"tipo": "fantoccio",
+"da": 1637,
+"a": 1895,
+"nota": "Joseon, Stato tributario della dinastia Qing",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "tibet",
+"tipo": "fantoccio",
+"da": 1720,
+"a": 1912,
+"nota": "protettorato della dinastia Qing",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"tibet": {
+"relazioni": [
+{
+"con": "cina",
+"tipo": "dipendenza",
+"da": 1720,
+"a": 1912,
+"nota": "protettorato della dinastia Qing",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"ottomano": {
+"relazioni": [
+{
+"con": "Principality of Wallachia",
+"tipo": "fantoccio",
+"da": 1417,
+"a": 1859,
+"nota": "principato vassallo, con interruzioni",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "rou",
+"tipo": "fantoccio",
+"da": 1862,
+"a": 1878,
+"nota": "Principati Uniti di Romania, autonomi ma vassalli",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "srb",
+"tipo": "fantoccio",
+"da": 1817,
+"a": 1878,
+"nota": "principato autonomo vassallo",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "bgr",
+"tipo": "fantoccio",
+"da": 1878,
+"a": 1908,
+"nota": "principato autonomo, vassallo solo di nome",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"Principality of Wallachia": {
+"relazioni": [
+{
+"con": "ottomano",
+"tipo": "dipendenza",
+"da": 1417,
+"a": 1859,
+"nota": "principato vassallo, con interruzioni",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"rou": {
+"relazioni": [
+{
+"con": "ottomano",
+"tipo": "dipendenza",
+"da": 1862,
+"a": 1878,
+"nota": "Principati Uniti di Romania, autonomi ma vassalli",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "russia",
+"tipo": "dipendenza",
+"da": 1947,
+"a": 1989,
+"nota": "Stato satellite del blocco sovietico",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"srb": {
+"relazioni": [
+{
+"con": "ottomano",
+"tipo": "dipendenza",
+"da": 1817,
+"a": 1878,
+"nota": "principato autonomo vassallo",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "sacroimpero",
+"tipo": "dipendenza",
+"da": 1941,
+"a": 1944,
+"nota": "Serbia di Nedić, governo collaborazionista",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"bgr": {
+"relazioni": [
+{
+"con": "ottomano",
+"tipo": "dipendenza",
+"da": 1878,
+"a": 1908,
+"nota": "principato autonomo, vassallo solo di nome",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "russia",
+"tipo": "dipendenza",
+"da": 1946,
+"a": 1989,
+"nota": "Stato satellite del blocco sovietico",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"francia": {
+"relazioni": [
+{
+"con": "olanda",
+"tipo": "fantoccio",
+"da": 1795,
+"a": 1810,
+"nota": "Repubblica Batava (1795-1806) e Regno d'Olanda di Luigi Bonaparte (1806-1810)",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "Helvetic Republic",
+"tipo": "fantoccio",
+"da": 1798,
+"a": 1803,
+"nota": "repubblica sorella imposta dalla Francia",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "italia",
+"tipo": "fantoccio",
+"da": 1797,
+"a": 1814,
+"nota": "Repubblica Cisalpina, Repubblica Italiana e Regno d'Italia napoleonico",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "napoli",
+"tipo": "fantoccio",
+"da": 1806,
+"a": 1815,
+"nota": "Regno di Napoli di Giuseppe Bonaparte e Gioacchino Murat",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "spagna",
+"tipo": "fantoccio",
+"da": 1808,
+"a": 1813,
+"nota": "Spagna di Giuseppe Bonaparte, contestata dalla guerra d'indipendenza",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "baviera",
+"tipo": "fantoccio",
+"da": 1806,
+"a": 1813,
+"nota": "Confederazione del Reno, sotto la protezione di Napoleone",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "wurttemberg",
+"tipo": "fantoccio",
+"da": 1806,
+"a": 1813,
+"nota": "Confederazione del Reno, sotto la protezione di Napoleone",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "sassonia",
+"tipo": "fantoccio",
+"da": 1806,
+"a": 1813,
+"nota": "Confederazione del Reno, sotto la protezione di Napoleone",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "baden",
+"tipo": "fantoccio",
+"da": 1806,
+"a": 1813,
+"nota": "Confederazione del Reno, sotto la protezione di Napoleone",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "pol",
+"tipo": "fantoccio",
+"da": 1807,
+"a": 1815,
+"nota": "Ducato di Varsavia, Stato satellite",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "sacroimpero",
+"tipo": "dipendenza",
+"da": 1940,
+"a": 1944,
+"nota": "Francia di Vichy, governo collaborazionista",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"olanda": {
+"relazioni": [
+{
+"con": "francia",
+"tipo": "dipendenza",
+"da": 1795,
+"a": 1810,
+"nota": "Repubblica Batava (1795-1806) e Regno d'Olanda di Luigi Bonaparte (1806-1810)",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"Helvetic Republic": {
+"relazioni": [
+{
+"con": "francia",
+"tipo": "dipendenza",
+"da": 1798,
+"a": 1803,
+"nota": "repubblica sorella imposta dalla Francia",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"italia": {
+"relazioni": [
+{
+"con": "francia",
+"tipo": "dipendenza",
+"da": 1797,
+"a": 1814,
+"nota": "Repubblica Cisalpina, Repubblica Italiana e Regno d'Italia napoleonico",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "sacroimpero",
+"tipo": "dipendenza",
+"da": 1943,
+"a": 1945,
+"nota": "Repubblica Sociale Italiana",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "alb",
+"tipo": "fantoccio",
+"da": 1939,
+"a": 1943,
+"nota": "Albania unita alla corona italiana",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "hrv",
+"tipo": "fantoccio",
+"da": 1941,
+"a": 1943,
+"nota": "Stato indipendente di Croazia (con la Germania)",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "mne",
+"tipo": "fantoccio",
+"da": 1941,
+"a": 1943,
+"nota": "governatorato italiano del Montenegro",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"napoli": {
+"relazioni": [
+{
+"con": "francia",
+"tipo": "dipendenza",
+"da": 1806,
+"a": 1815,
+"nota": "Regno di Napoli di Giuseppe Bonaparte e Gioacchino Murat",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"spagna": {
+"relazioni": [
+{
+"con": "francia",
+"tipo": "dipendenza",
+"da": 1808,
+"a": 1813,
+"nota": "Spagna di Giuseppe Bonaparte, contestata dalla guerra d'indipendenza",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"baviera": {
+"relazioni": [
+{
+"con": "francia",
+"tipo": "dipendenza",
+"da": 1806,
+"a": 1813,
+"nota": "Confederazione del Reno, sotto la protezione di Napoleone",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"wurttemberg": {
+"relazioni": [
+{
+"con": "francia",
+"tipo": "dipendenza",
+"da": 1806,
+"a": 1813,
+"nota": "Confederazione del Reno, sotto la protezione di Napoleone",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"sassonia": {
+"relazioni": [
+{
+"con": "francia",
+"tipo": "dipendenza",
+"da": 1806,
+"a": 1813,
+"nota": "Confederazione del Reno, sotto la protezione di Napoleone",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"baden": {
+"relazioni": [
+{
+"con": "francia",
+"tipo": "dipendenza",
+"da": 1806,
+"a": 1813,
+"nota": "Confederazione del Reno, sotto la protezione di Napoleone",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"pol": {
+"relazioni": [
+{
+"con": "francia",
+"tipo": "dipendenza",
+"da": 1807,
+"a": 1815,
+"nota": "Ducato di Varsavia, Stato satellite",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "russia",
+"tipo": "dipendenza",
+"da": 1945,
+"a": 1989,
+"nota": "Stato satellite del blocco sovietico",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"austria": {
+"relazioni": [
+{
+"con": "toscana",
+"tipo": "fantoccio",
+"da": 1815,
+"a": 1859,
+"nota": "Granducato degli Asburgo-Lorena, satellite dell'Austria",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "modena",
+"tipo": "fantoccio",
+"da": 1815,
+"a": 1859,
+"nota": "Ducato degli Asburgo-Este, satellite dell'Austria",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "parma",
+"tipo": "fantoccio",
+"da": 1815,
+"a": 1847,
+"nota": "Ducato di Maria Luigia d'Asburgo",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"toscana": {
+"relazioni": [
+{
+"con": "austria",
+"tipo": "dipendenza",
+"da": 1815,
+"a": 1859,
+"nota": "Granducato degli Asburgo-Lorena, satellite dell'Austria",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"modena": {
+"relazioni": [
+{
+"con": "austria",
+"tipo": "dipendenza",
+"da": 1815,
+"a": 1859,
+"nota": "Ducato degli Asburgo-Este, satellite dell'Austria",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"parma": {
+"relazioni": [
+{
+"con": "austria",
+"tipo": "dipendenza",
+"da": 1815,
+"a": 1847,
+"nota": "Ducato di Maria Luigia d'Asburgo",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"Bokhara Khanate": {
+"relazioni": [
+{
+"con": "russia",
+"tipo": "dipendenza",
+"da": 1873,
+"a": 1920,
+"nota": "protettorato russo",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"Khiva Khanate": {
+"relazioni": [
+{
+"con": "russia",
+"tipo": "dipendenza",
+"da": 1873,
+"a": 1920,
+"nota": "protettorato russo",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"regnounito": {
+"relazioni": [
+{
+"con": "afg",
+"tipo": "fantoccio",
+"da": 1879,
+"a": 1919,
+"nota": "politica estera sotto controllo britannico",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "brn",
+"tipo": "fantoccio",
+"da": 1888,
+"a": 1984,
+"nota": "protettorato britannico",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "kwt",
+"tipo": "fantoccio",
+"da": 1899,
+"a": 1961,
+"nota": "protettorato britannico",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "ton",
+"tipo": "fantoccio",
+"da": 1900,
+"a": 1970,
+"nota": "protettorato britannico",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "irq",
+"tipo": "fantoccio",
+"da": 1920,
+"a": 1932,
+"nota": "mandato britannico",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "jor",
+"tipo": "fantoccio",
+"da": 1921,
+"a": 1946,
+"nota": "Transgiordania, mandato britannico",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"afg": {
+"relazioni": [
+{
+"con": "regnounito",
+"tipo": "dipendenza",
+"da": 1879,
+"a": 1919,
+"nota": "politica estera sotto controllo britannico",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "russia",
+"tipo": "dipendenza",
+"da": 1979,
+"a": 1989,
+"nota": "governo sostenuto dall'occupazione sovietica",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"brn": {
+"relazioni": [
+{
+"con": "regnounito",
+"tipo": "dipendenza",
+"da": 1888,
+"a": 1984,
+"nota": "protettorato britannico",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"kwt": {
+"relazioni": [
+{
+"con": "regnounito",
+"tipo": "dipendenza",
+"da": 1899,
+"a": 1961,
+"nota": "protettorato britannico",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"ton": {
+"relazioni": [
+{
+"con": "regnounito",
+"tipo": "dipendenza",
+"da": 1900,
+"a": 1970,
+"nota": "protettorato britannico",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"irq": {
+"relazioni": [
+{
+"con": "regnounito",
+"tipo": "dipendenza",
+"da": 1920,
+"a": 1932,
+"nota": "mandato britannico",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"jor": {
+"relazioni": [
+{
+"con": "regnounito",
+"tipo": "dipendenza",
+"da": 1921,
+"a": 1946,
+"nota": "Transgiordania, mandato britannico",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"usa": {
+"relazioni": [
+{
+"con": "cub",
+"tipo": "fantoccio",
+"da": 1902,
+"a": 1934,
+"nota": "protettorato (emendamento Platt)",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "pan",
+"tipo": "fantoccio",
+"da": 1903,
+"a": 1939,
+"nota": "protettorato statunitense",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "nic",
+"tipo": "fantoccio",
+"da": 1912,
+"a": 1933,
+"nota": "occupazione militare statunitense",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "hti",
+"tipo": "fantoccio",
+"da": 1915,
+"a": 1934,
+"nota": "occupazione militare statunitense",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "dom",
+"tipo": "fantoccio",
+"da": 1916,
+"a": 1924,
+"nota": "occupazione militare statunitense",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"cub": {
+"relazioni": [
+{
+"con": "usa",
+"tipo": "dipendenza",
+"da": 1902,
+"a": 1934,
+"nota": "protettorato (emendamento Platt)",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"pan": {
+"relazioni": [
+{
+"con": "usa",
+"tipo": "dipendenza",
+"da": 1903,
+"a": 1939,
+"nota": "protettorato statunitense",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"nic": {
+"relazioni": [
+{
+"con": "usa",
+"tipo": "dipendenza",
+"da": 1912,
+"a": 1933,
+"nota": "occupazione militare statunitense",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"hti": {
+"relazioni": [
+{
+"con": "usa",
+"tipo": "dipendenza",
+"da": 1915,
+"a": 1934,
+"nota": "occupazione militare statunitense",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"dom": {
+"relazioni": [
+{
+"con": "usa",
+"tipo": "dipendenza",
+"da": 1916,
+"a": 1924,
+"nota": "occupazione militare statunitense",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"giappone": {
+"relazioni": [
+{
+"con": "corea",
+"tipo": "fantoccio",
+"da": 1905,
+"a": 1910,
+"nota": "protettorato giapponese, poi annessione",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "Manchuria",
+"tipo": "fantoccio",
+"da": 1932,
+"a": 1945,
+"nota": "Manciukuò, Stato fantoccio giapponese",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "mmr",
+"tipo": "fantoccio",
+"da": 1943,
+"a": 1945,
+"nota": "Stato di Birmania, fantoccio giapponese",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "phl",
+"tipo": "fantoccio",
+"da": 1943,
+"a": 1945,
+"nota": "Seconda Repubblica filippina, fantoccio giapponese",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"Manchuria": {
+"relazioni": [
+{
+"con": "giappone",
+"tipo": "dipendenza",
+"da": 1932,
+"a": 1945,
+"nota": "Manciukuò, Stato fantoccio giapponese",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"mmr": {
+"relazioni": [
+{
+"con": "giappone",
+"tipo": "dipendenza",
+"da": 1943,
+"a": 1945,
+"nota": "Stato di Birmania, fantoccio giapponese",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"phl": {
+"relazioni": [
+{
+"con": "giappone",
+"tipo": "dipendenza",
+"da": 1943,
+"a": 1945,
+"nota": "Seconda Repubblica filippina, fantoccio giapponese",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"sacroimpero": {
+"relazioni": [
+{
+"con": "cze",
+"tipo": "fantoccio",
+"da": 1939,
+"a": 1945,
+"nota": "Protettorato di Boemia e Moravia",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "svk",
+"tipo": "fantoccio",
+"da": 1939,
+"a": 1945,
+"nota": "Repubblica slovacca, Stato fantoccio tedesco",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "francia",
+"tipo": "fantoccio",
+"da": 1940,
+"a": 1944,
+"nota": "Francia di Vichy, governo collaborazionista",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "hrv",
+"tipo": "fantoccio",
+"da": 1941,
+"a": 1945,
+"nota": "Stato indipendente di Croazia (con l'Italia fino al 1943)",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "srb",
+"tipo": "fantoccio",
+"da": 1941,
+"a": 1944,
+"nota": "Serbia di Nedić, governo collaborazionista",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "grecia",
+"tipo": "fantoccio",
+"da": 1941,
+"a": 1944,
+"nota": "Stato ellenico, governo collaborazionista",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "nor",
+"tipo": "fantoccio",
+"da": 1942,
+"a": 1945,
+"nota": "governo collaborazionista di Quisling",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "italia",
+"tipo": "fantoccio",
+"da": 1943,
+"a": 1945,
+"nota": "Repubblica Sociale Italiana",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "hun",
+"tipo": "fantoccio",
+"da": 1944,
+"a": 1945,
+"nota": "governo delle Croci frecciate di Szálasi",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"cze": {
+"relazioni": [
+{
+"con": "sacroimpero",
+"tipo": "dipendenza",
+"da": 1939,
+"a": 1945,
+"nota": "Protettorato di Boemia e Moravia",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"svk": {
+"relazioni": [
+{
+"con": "sacroimpero",
+"tipo": "dipendenza",
+"da": 1939,
+"a": 1945,
+"nota": "Repubblica slovacca, Stato fantoccio tedesco",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"hrv": {
+"relazioni": [
+{
+"con": "sacroimpero",
+"tipo": "dipendenza",
+"da": 1941,
+"a": 1945,
+"nota": "Stato indipendente di Croazia (con l'Italia fino al 1943)",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "italia",
+"tipo": "dipendenza",
+"da": 1941,
+"a": 1943,
+"nota": "Stato indipendente di Croazia (con la Germania)",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"grecia": {
+"relazioni": [
+{
+"con": "sacroimpero",
+"tipo": "dipendenza",
+"da": 1941,
+"a": 1944,
+"nota": "Stato ellenico, governo collaborazionista",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"nor": {
+"relazioni": [
+{
+"con": "sacroimpero",
+"tipo": "dipendenza",
+"da": 1942,
+"a": 1945,
+"nota": "governo collaborazionista di Quisling",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"hun": {
+"relazioni": [
+{
+"con": "sacroimpero",
+"tipo": "dipendenza",
+"da": 1944,
+"a": 1945,
+"nota": "governo delle Croci frecciate di Szálasi",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "russia",
+"tipo": "dipendenza",
+"da": 1949,
+"a": 1989,
+"nota": "Stato satellite del blocco sovietico",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"alb": {
+"relazioni": [
+{
+"con": "italia",
+"tipo": "dipendenza",
+"da": 1939,
+"a": 1943,
+"nota": "Albania unita alla corona italiana",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+},
+{
+"con": "russia",
+"tipo": "dipendenza",
+"da": 1946,
+"a": 1961,
+"nota": "Stato satellite del blocco sovietico fino alla rottura del 1961",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"mne": {
+"relazioni": [
+{
+"con": "italia",
+"tipo": "dipendenza",
+"da": 1941,
+"a": 1943,
+"nota": "governatorato italiano del Montenegro",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"cecoslovacchia": {
+"relazioni": [
+{
+"con": "russia",
+"tipo": "dipendenza",
+"da": 1948,
+"a": 1989,
+"nota": "Stato satellite del blocco sovietico",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+},
+"germaniaest": {
+"relazioni": [
+{
+"con": "russia",
+"tipo": "dipendenza",
+"da": 1949,
+"a": 1990,
+"nota": "Stato satellite del blocco sovietico",
+"fonte": "sintesi curata da opere di consultazione (voci su Stati fantoccio, vassalli e protettorati)"
+}
+]
+}
+}

@@ -2,7 +2,9 @@
 
 Cartella del thread "capi, guerre e relazioni". Formato: quello di `atlante/SCHEMA_DATI.md`, sezione "capi, guerre e relazioni".
 
-**Stato: consegna 1 (parziale), 9 dicembre 2026.** Contiene i dati automatici dal 1816 e i personaggi di tutte le epoche. Seguono: capi di Stato prima del 1875, guerre prima del 1816, capitali, bandiere, Stati fantoccio, eserciti antichi e primati.
+**Stato: consegna 1.1 (parziale), 13 dicembre 2026.** Contiene i dati automatici dal 1816, i personaggi di tutte le epoche e i primati mondiali per epoca. Seguono: capi di Stato prima del 1875, guerre prima del 1816, capitali, bandiere, Stati fantoccio ed eserciti antichi.
+
+Novità della 1.1: primati mondiali (158 voci); 64 rapporti di dipendenza curati (Stati fantoccio, vassalli, protettorati e satelliti che il dataset dei confini non segna, nei due versi `fantoccio`/`dipendenza`: regni clienti di Roma, repubbliche sorelle napoleoniche, Manciukuò, Vichy, Repubblica Sociale, satelliti sovietici, protettorati britannici e statunitensi…); nelle guerre gli `alleati` sono solo gli Stati dalla stessa parte nello stesso periodo, e chi è anche tra i `contro` resta solo lì (es. Francia e Italia nel 1940); la Francia di Vichy, che COW conta dalla parte dell'Asse nel 1940–1941, ha una voce col suo nome; eserciti aggiornati alla versione 7.0 di COW (fino al 2022).
 
 ## File
 
@@ -24,6 +26,7 @@ Cartella del thread "capi, guerre e relazioni". Formato: quello di `atlante/SCHE
 - `guerre[]`: `vittime` (morti in battaglia di tutta la guerra), `vittime_stato` (dello Stato), `avversari` (testo, per le guerre civili contro gruppi non statali), `tipo` ("guerra civile"), `fonte`.
 - `relazioni[]`: `nota` (es. "patto di difesa", "rivalità strategica territoriale"), `fonte`.
 - `esercito[]`: `nota`, `fonte`; `effettivi` = militari in servizio (persone).
+- `primati[]`: `tipo` e `fonte`. `tipo` vale `esteso` (Stato più esteso, con i territori soggetti), `popoloso`, `pil` (economia più grande), `pilpc` (PIL pro capite più alto tra gli Stati con almeno 1 milione di abitanti), `citta` (ospita la città più popolosa del mondo), `esercito` (esercito più numeroso), `invenzione` o `record` (primati curati a mano: prime scritture, carta, stampa, democrazia, ferrovia, voto alle donne, satellite…).
 
 ## Fonti e metodo
 
@@ -33,7 +36,10 @@ Cartella del thread "capi, guerre e relazioni". Formato: quello di `atlante/SCHE
 | Guerre civili principali (85) | COW Intra-State War Data v4.1 | 1818–2007 | idem |
 | Alleanze (patti di difesa o offensivi) | ATOP 5.1 (Leeds et al.) | 1815–2018 | libera, con citazione |
 | Tensioni (rivalità strategiche, 197) | Thompson & Dreyer, *Handbook of International Rivalries* (2011) | 1494–2010 | con citazione |
-| Esercito (militari in servizio) | COW National Material Capabilities 6.0 (`milper`) | 1816–2016 | con citazione |
+| Esercito (militari in servizio) | COW National Material Capabilities 7.0 (`milper`) | 1816–2022 | con citazione |
+| Primati calcolati | superfici di historical-basemaps (`riferimenti/nomi_confini.json`), popolazione, PIL e città del thread economia (HYDE, Maddison 2023, Chandler/Modelski/ONU), COW NMC 7.0 | −3000–2022 | come le fonti |
+| Primati curati (50) | sintesi da opere di consultazione | −3500–1969 | testo originale |
+| Stati fantoccio, vassalli, protettorati (64) | sintesi da opere di consultazione (`script/fantocci.py`) | −201–1990 | testo originale |
 | Leader effettivi | Archigos 4.1 (1875–1944) e REIGN (1945–ago 2021) | 1875–2021 | con citazione |
 | Personaggi | Pantheon 2025 (Yu et al., MIT/Datawheel) | −3000–oggi | CC BY 4.0 |
 
@@ -45,16 +51,19 @@ I dati COW, ATOP, Archigos e rivalità sono stati presi dal pacchetto R `peacesc
 - **Tensioni**: rivalità strategiche; quelle ancora aperte nel 2010 finiscono al 2010 con una nota (la fonte non va oltre).
 - **Personaggi**: ogni persona è assegnata allo Stato che conteneva il suo luogo di nascita nell'istantanea dei confini più vicina (precedente) ai suoi anni di attività. Per ogni Stato: i 10 più noti per secolo più fino a 3 militari, al massimo 260. Esclusi sportivi, attori e personaggi dello spettacolo. I nomi di sovrani, papi e personaggi antichi famosi sono tradotti in italiano con regole e un dizionario; gli altri restano nella forma internazionale (in arrivo i nomi italiani da Wikidata, tramite il codice `wd`).
 - **Leader**: i cognomi di Archigos sono completati con il nome intero di Pantheon quando anno di nascita e cognome coincidono.
+- **Primati calcolati**: per ogni istantanea dei confini si cerca chi detiene il record del mondo. Si escludono popoli, culture e aggregati di più Stati (stessa espressione `NONSTATE` di `app.js` più alcune aggiunte) e gli Stati del sito fuori dagli anni tra `fondazione` e `fine`. La superficie conta anche i territori con `SUBJECTO` uguale allo Stato; popolazione e PIL solo il territorio diretto. Il PIL si confronta solo negli anni in cui i dati coprono almeno il 60% della popolazione mondiale (dal 1600). Per non ripetere la stessa frase, di un record mantenuto per più istantanee si tiene il minimo di voci che il sito (finestra di `app.js`: max(50, tolOf/2) anni) mostra in tutto il periodo; il testo dice dal quando al quando il record è stato mantenuto.
+- **Errori del dataset dei confini corretti per i primati**: superficie dell'URSS nel 1920 (40 milioni di km², probabilmente un poligono che attraversa l'antimeridiano: uso la mediana dello stesso nome); nel 1400 la Cina dei Ming è etichettata `Great Khanate` (la attribuisco a `cina`); `Kushan Empire` a −100 (prima della fondazione, verso il 30 d.C.) e `Chagatai Khanate` dopo il 1350 (poligono enorme dopo la divisione del khanato) sono esclusi.
 
 ## Limiti di questa consegna
 
 - Capi di Stato solo dal 1875 (leader effettivi); mancano re e presidenti come capi formali quando non governavano davvero.
 - Guerre e alleanze solo dal 1816 (le rivalità dal 1494).
-- Leader aggiornati ad agosto 2021, guerre al 2007, rivalità al 2010, eserciti al 2016.
+- Leader aggiornati ad agosto 2021, guerre al 2007, rivalità al 2010, eserciti al 2022.
+- Le superfici dei primati sono quelle dei poligoni della mappa, spesso più larghe dei confini reali (es. Impero mongolo 27 milioni di km² nel 1279 contro i circa 24 delle stime storiche). L'Impero britannico non risulta il più esteso perché nel dataset Canada, Australia e gli altri dominion sono Stati a sé: c'è un primato curato che lo ricorda.
 - L'assegnazione dei personaggi per luogo di nascita può sbagliare per chi è nato in un territorio di confine o ha agito altrove (es. Brenno compare in Roma).
 
 ## Rigenerare
 
 Dal container cloud, con i dati scaricati come descritto negli script:
-`build_cow.py` → `persone.py` → `capi_moderni.py` → `assemble.py <cartella di destinazione>`.
-Le aggiunte curate a mano stanno in `script/curati/*.json` (stesso formato dei campi di `stati.json`, per id).
+`build_cow.py` → `persone.py` → `capi_moderni.py` → `primati.py` → `fantocci.py` → `assemble.py <cartella di destinazione>`.
+Le aggiunte curate a mano stanno in `script/curati/*.json` (stesso formato dei campi di `stati.json`, con chiave l'id dello Stato oppure un NAME esatto dei confini). `primati.py` scrive `curati/primati_calcolati.json`.

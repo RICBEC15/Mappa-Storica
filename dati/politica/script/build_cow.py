@@ -52,9 +52,12 @@ for wn, g in w.groupby('warnum'):
             i2 = id_da_ccode(c2, int(y))
             if i2 and i2 != eid:
                 nem[i2].append(int(y))
+        # alleati: stessa parte e periodi che si sovrappongono; chi è anche nemico resta solo tra i nemici
         alle = sorted({id_da_ccode(c, int(pr.y0)) for (c, s), pr in parts.iterrows()
-                       if s == side and c != cc} - {eid, None})
+                       if s == side and c != cc and pr.y0 <= y1 and pr.y1 >= y0} - {eid, None} - set(nem))
         n = nome + (f" ({y0}–{y1})" if cc in doppi else '')
+        if int(wn) == 139 and int(cc) == 220 and side == 2:
+            n = f"Seconda guerra mondiale: Francia di Vichy ({y0}–{y1})"
         E[eid]['guerre'].append({
             'nome': n, 'da': y0, 'a': y1, 'contro': sorted(nem), 'alleati': alle,
             'esito': ESITO_INTER.get(int(r.out)) if ok(r.out) else None, 'importanza': imp,
@@ -124,7 +127,7 @@ for _, r in rv.iterrows():
                 E[x]['relazioni'].append({'con': y_, 'tipo': 'tensione', 'da': a2, 'a': b2, 'nota': nota,
                                           'fonte': 'Thompson & Dreyer, Handbook of International Rivalries (2011)'})
 
-# ---------------- eserciti (COW National Material Capabilities 6.0, migliaia di militari)
+# ---------------- eserciti (COW National Material Capabilities 7.0, migliaia di militari)
 nmc = pd.read_pickle(f'{PS}/cow_nmc.pkl')
 nmc = nmc[nmc.milper >= 0]
 serie = defaultdict(dict)
@@ -140,9 +143,9 @@ for i, s in serie.items():
         if s[y] <= 0 and y != picco:
             continue
         E[i]['esercito'].append({'anno': y, 'effettivi': s[y],
-                                 'nota': 'massimo della serie 1816-2016' if y == picco else None,
+                                 'nota': 'valore massimo della serie (1816-2022)' if y == picco else None,
                                  'aff': 'alta' if y >= 1946 else 'media',
-                                 'fonte': 'Correlates of War, National Material Capabilities 6.0'})
+                                 'fonte': 'Correlates of War, National Material Capabilities 7.0'})
 
 json.dump(E, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False)
 n_g = sum(len(v['guerre']) for v in E.values()); n_r = sum(len(v['relazioni']) for v in E.values())

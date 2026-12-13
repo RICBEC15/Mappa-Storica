@@ -8,3 +8,4 @@ Script Node.js usati per preparare i dati in `data/`. I percorsi sono quelli del
 3. `build.js`: calcola le superfici (con `@turf/area`), scrive `data/w_<anno>.js` e l'indice `data/index.js`.
 4. `it_c.js` e `it_build.js`: creano `data/it_names.js` con i nomi in italiano (paesi da `Intl.DisplayNames`, nomi storici da `it_hist.json`).
 5. `pack_ext.js`: impacchetta i dati consegnati in JSON (formato in `docs/SCHEMA_DATI.md`) nei file `data/ext/*.js`: `node strumenti/pack_ext.js <cartella dati> data/ext data`.
+6. `correzioni.js`: corregge due errori noti del dataset dei confini (URSS doppia nel 1920, Cina dei Ming chiamata "Great Khanate" nel 1400): `node strumenti/correzioni.js data`. Va lanciato dopo `build.js`.
