@@ -139,7 +139,7 @@ const PILC=['#efe9f5','#d3c4e6','#b29bd4','#8c6fbf','#6448a3','#3d2a78'];
 function pilPcOf(p){const c=XY.confini&&XY.confini[DY];const r=c&&c[p.NAME];return r&&r.pil_pc_2011!=null?r.pil_pc_2011:null}
 const pilBucket=v=>v==null?-1:v<1000?0:v<2000?1:v<4000?2:v<10000?3:v<25000?4:5;
 const denBucket=d=>d==null?-1:d<2?0:d<10?1:d<30?2:d<80?3:d<200?4:5;
-function relSets(){const out={me:new Set(),all:new Set(),gue:new Set(),ten:new Set()};if(!sel)return out;namesOf(sel).forEach(n=>out.me.add(n));const v=vmOf(sel);for(const k of['all','gue','ten'])for(const r of v.rel[k])relNames(r.k).forEach(n=>out[k].add(n));return out}
+function relSets(){const out={me:new Set(),all:new Set(),gue:new Set(),ten:new Set(),fan:new Set()};if(!sel)return out;namesOf(sel).forEach(n=>out.me.add(n));const v=vmOf(sel);for(const k of['all','gue','ten','fan'])for(const r of v.rel[k])relNames(r.k).forEach(n=>out[k].add(n));return out}
 let RS=relSets();
 function styleF(f){
   const p=f.properties,sub=p.SUBJECTO&&p.SUBJECTO!==p.NAME,isSel=sel&&namesOf(sel).includes(p.NAME);
@@ -150,7 +150,7 @@ function styleF(f){
   if(mode==='den'){const b=denBucket(densityOf(p));return{...base,fillColor:b<0?grey:SEQ[b],fillOpacity:b<0?.35:.85}}
   if(mode==='pil'){const b=pilBucket(pilPcOf(p));return{...base,fillColor:b<0?grey:PILC[b],fillOpacity:b<0?.35:.85}}
   if(mode==='rel'){const n=p.NAME;const c=RS.me.has(n)?'#ff6b4a':RS.gue.has(n)?'#d64545':RS.ten.has(n)?'#e9a23b':RS.all.has(n)?'#2a9d6f':grey;return{...base,fillColor:c,fillOpacity:c===grey?.35:.85}}
-  if(mode==='sog'){if(sel){const me=namesOf(sel);const c=me.includes(p.NAME)?'#ff6b4a':me.includes(p.SUBJECTO)?'#ffb4a3':grey;return{...base,fillColor:c,fillOpacity:c===grey?.35:.85,dashArray:me.includes(p.SUBJECTO)&&!me.includes(p.NAME)?'4 3':null}}
+  if(mode==='sog'){if(sel){const me=namesOf(sel);const fan=RS.fan.has(p.NAME)&&!me.includes(p.NAME);const c=me.includes(p.NAME)?'#ff6b4a':(me.includes(p.SUBJECTO)||fan)?'#ffb4a3':grey;return{...base,fillColor:c,fillOpacity:c===grey?.35:.85,dashArray:(me.includes(p.SUBJECTO)||fan)&&!me.includes(p.NAME)?'4 3':null}}
     return{...base,fillColor:sub?'#ffb4a3':`hsl(${hue(p.NAME)} 25% 70%)`,fillOpacity:sub?.85:.45,dashArray:sub?'4 3':null}}
   return base;
 }
@@ -258,7 +258,7 @@ const sumOr=(rows,k)=>{let s=0,n=0;for(const r of rows){if(r[k]==null)return nul
 const refLabel=k=>ENTBY[k]?(nowName(ENTBY[k])||ENTBY[k].n):NAMES[k]?nm(k):relLabel(k);
 // testo sull'economia della macro-regione per l'epoca (vale per ogni territorio della mappa)
 // un primato vale dal suo anno (o dall'intervallo "record mantenuto dal X al Y") con un margine che cresce andando indietro nel tempo
-function primActive(p,y){if(p.anno==null)return true;const m=String(p.testo||'').match(/mantenuto dal (-?\d+) al (-?\d+)/);const da=m?Math.min(+m[1],p.anno):p.anno,a=m?Math.max(+m[2],p.anno):p.anno;const wb=y<0?tolOf(y)/2:y<1500?50:10,wa=y<1800?Math.max(50,tolOf(y)/2):25;return y>=da-wb&&y<=a+wa}
+function primActive(p,y){if(p.anno==null)return true;const m=String(p.testo||'').match(/mantenuto dal (-?\d+) al (-?\d+)/);const da=m?Math.min(+m[1],p.anno):p.anno,a=Math.max(p.fino??p.anno,m?+m[2]:p.anno);const wb=y<0?tolOf(y)/2:y<1500?50:10,wa=y<1800?Math.max(50,tolOf(y)/2):25;return y>=da-wb&&y<=a+wa}
 // tra più voci dello stesso record (stesso tipo e stesso intervallo) tiene la più recente fino all'anno scelto
 function primPick(list,y){const g=new Map();for(const p of list){const m=String(p.testo||'').match(/mantenuto dal (-?\d+) al (-?\d+)/);const k=m?(p.tipo||'')+'|'+m[1]+'|'+m[2]:'#'+g.size+p.testo;const o=g.get(k);if(!o||(p.anno<=y&&(o.anno>y||p.anno>o.anno))||(o.anno>y&&p.anno<o.anno))g.set(k,p)}return [...g.values()].sort((a,b)=>(a.anno??0)-(b.anno??0))}
 const nameAt=(e,y)=>{const d=dsYear(Math.min(Math.max(y,-4000),NOW));let best=null,ba=-1;for(const a of e.al){const r=(NAMES[a]||[]).find(v=>v[0]===d);if(r&&r[1]>ba){ba=r[1];best=a}}return best?nm(best):e.n};
@@ -478,8 +478,8 @@ async function genWithModule(useAI){
   const dati=e?Object.assign({},e,{vm:vmOf({name:e.al.find(x=>areaAt([x],DY))||e.al[0],ent:e})}):c||null;
   const ai=useAI&&SAMPLE?(async p=>(await SAMPLE(p,{modelTier:'default'})).text):undefined;
   msg.textContent=useAI?'Claude sta preparando slide e testo…':'Preparo le slide…';
-  try{const d=await AtlasSlides.genera({tipo,titolo:e?e.n:a,anno:Y,dati,focus:foc},{numeroSlide:n,ai});
-    DECK={title:d.titolo||a,slides:(d.slides||[]).map((x,i)=>({t:x.titolo,pts:x.punti||[],img:x.immagine,note:x.note,title:i===0})),text:d.testo||'',raw:d,ai:!!ai};showDeck();msg.textContent=ai?'Fatto. Testo generato con Claude: verifica i dati.':'Fatto.';return true}
+  try{const d=await AtlasSlides.genera({tipo,titolo:e?e.n:a,anno:Y,dati,focus:foc},{numeroSlide:n,ai,progresso:t=>{msg.textContent=String(t)}});
+    DECK={title:d.titolo||a,slides:(d.slides||[]).map((x,i)=>({t:x.titolo,pts:x.punti||[],img:x.immagine,note:x.note,title:i===0})),text:d.testo||'',raw:d,ai:!!ai};showDeck();msg.textContent=(ai&&!d.erroreAI?'Fatto. Testo generato con Claude: verifica i dati.':'Fatto.')+(d.erroreAI?` Claude non ha risposto (${d.erroreAI}): slide fatte con i dati del sito.`:'')+(d.avviso?' '+d.avviso:'');return true}
   catch(err){console.warn(err);msg.textContent='Il generatore avanzato non è riuscito: uso quello semplice.';return false}
 }
 function genLocal(){if(window.AtlasSlides){genWithModule(false).then(ok=>{if(!ok)genLocalBase()});return}genLocalBase()}
@@ -545,9 +545,9 @@ function showDeck(){
   <div class="row"><button class="btn alt" id="dprev">◀</button><button class="btn alt" id="dnext">▶</button><button class="btn" id="dpptx">Scarica PowerPoint (.pptx)</button><button class="btn alt" id="dpng">Scarica immagini (PNG)</button></div><p class="msg" id="dmsg"></p></div>
   <div class="sec"><h3>Testo</h3><textarea class="inp" id="dtext"></textarea><div class="row"><button class="btn alt" id="dcopy">Copia testo</button><button class="btn alt" id="dmd">Scarica testo (.md)</button></div></div>`;
   $('#dtext').value=DECK.text;const D=$('#deck');DECK.cv=DECK.slides.map((s,i)=>{const c=document.createElement('canvas');D.appendChild(c);drawSlide(c,s,i,DECK.slides.length);return c});
-  if(DECK.raw&&window.AtlasSlides&&AtlasSlides.anteprima){try{D.innerHTML='';AtlasSlides.anteprima(DECK.raw,D)}catch(e){console.warn(e)}}
+  DECK.mod=false;if(DECK.raw&&window.AtlasSlides&&AtlasSlides.anteprima){try{const keep=DECK.cv;D.innerHTML='';const r=AtlasSlides.anteprima(DECK.raw,D);const use=cv=>{if(Array.isArray(cv)&&cv.length){DECK.cv=cv;DECK.mod=true}else{D.innerHTML='';keep.forEach(c=>D.appendChild(c))}};if(r&&typeof r.then==='function')r.then(use,e=>{console.warn(e);use(null)});else use(r)}catch(e){console.warn(e)}}
   if(DECK.raw&&window.AtlasSlides&&AtlasSlides.docx){const b=document.createElement('button');b.className='btn alt';b.textContent='Scarica Word (.docx)';b.onclick=async()=>{try{await save(fname('docx'),await AtlasSlides.docx(DECK.raw))}catch(e){$('#dmsg').textContent='Word non disponibile.'}};$('#dpng').after(b)}
-  if(document.fonts)document.fonts.ready.then(()=>DECK.cv.forEach((c,i)=>drawSlide(c,DECK.slides[i],i,DECK.slides.length)));
+  if(document.fonts)document.fonts.ready.then(()=>{if(!DECK.mod)DECK.cv.forEach((c,i)=>drawSlide(c,DECK.slides[i],i,DECK.slides.length))});
   let cur=0;const go=d=>{cur=Math.max(0,Math.min(DECK.cv.length-1,cur+d));DECK.cv[cur].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})};
   $('#dprev').onclick=()=>go(-1);$('#dnext').onclick=()=>go(1);D.onkeydown=e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)};
   $('#dcopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#dtext').value);$('#dmsg').textContent='Testo copiato.'}catch(e){$('#dtext').select();$('#dmsg').textContent='Seleziona e copia il testo a mano.'}};

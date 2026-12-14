@@ -3,19 +3,14 @@
 "primati": [
 {
 "anno": -3000,
-"testo": "Stato più esteso del mondo: circa 407.000 km² sulla mappa, compresi i territori soggetti (record mantenuto dal 3000 a.C. al 2000 a.C.)",
+"testo": "Stato più esteso del mondo fino al 2000 a.C. (al massimo circa 409.000 km² nel 2000 a.C. sulla mappa, compresi i territori soggetti)",
 "tipo": "esteso",
-"fonte": "calcolato dai confini di historical-basemaps (superfici delle istantanee del sito)"
-},
-{
-"anno": -2000,
-"testo": "Stato più esteso del mondo: circa 409.000 km² sulla mappa, compresi i territori soggetti (record mantenuto dal 3000 a.C. al 2000 a.C.)",
-"tipo": "esteso",
-"fonte": "calcolato dai confini di historical-basemaps (superfici delle istantanee del sito)"
+"fonte": "calcolato dai confini di historical-basemaps (superfici delle istantanee del sito)",
+"fino": -2000
 },
 {
 "anno": -3000,
-"testo": "Qui si trova la città più popolosa del mondo: Uruk (circa 40.000 abitanti)",
+"testo": "Qui si trova la città più popolosa del mondo: Uruk (al massimo circa 40.000 abitanti)",
 "tipo": "citta",
 "fonte": "calcolato dalle popolazioni urbane del thread economia (Chandler, Modelski, ONU)"
 }
@@ -25,267 +20,139 @@
 "primati": [
 {
 "anno": -1500,
-"testo": "Stato più esteso del mondo: circa 1,1 milioni di km² sulla mappa, compresi i territori soggetti (record mantenuto dal 1500 a.C. al 700 a.C.)",
+"testo": "Stato più esteso del mondo fino al 700 a.C. (al massimo circa 1,1 milioni di km² nel 1500 a.C. sulla mappa, compresi i territori soggetti)",
 "tipo": "esteso",
-"fonte": "calcolato dai confini di historical-basemaps (superfici delle istantanee del sito)"
-},
-{
-"anno": -1000,
-"testo": "Stato più esteso del mondo: circa 1,1 milioni di km² sulla mappa, compresi i territori soggetti (record mantenuto dal 1500 a.C. al 700 a.C.)",
-"tipo": "esteso",
-"fonte": "calcolato dai confini di historical-basemaps (superfici delle istantanee del sito)"
-},
-{
-"anno": -700,
-"testo": "Stato più esteso del mondo: circa 1,1 milioni di km² sulla mappa, compresi i territori soggetti (record mantenuto dal 1500 a.C. al 700 a.C.)",
-"tipo": "esteso",
-"fonte": "calcolato dai confini di historical-basemaps (superfici delle istantanee del sito)"
+"fonte": "calcolato dai confini di historical-basemaps (superfici delle istantanee del sito)",
+"fino": -700
 },
 {
 "anno": -100,
-"testo": "Stato più esteso del mondo: circa 2,6 milioni di km² sulla mappa, compresi i territori soggetti",
+"testo": "Stato più esteso del mondo (circa 2,6 milioni di km² sulla mappa, compresi i territori soggetti)",
 "tipo": "esteso",
 "fonte": "calcolato dai confini di historical-basemaps (superfici delle istantanee del sito)"
 },
 {
 "anno": 400,
-"testo": "Stato più esteso del mondo: circa 2,8 milioni di km² sulla mappa, compresi i territori soggetti",
+"testo": "Stato più esteso del mondo (circa 2,8 milioni di km² sulla mappa, compresi i territori soggetti)",
 "tipo": "esteso",
 "fonte": "calcolato dai confini di historical-basemaps (superfici delle istantanee del sito)"
 },
 {
 "anno": 600,
-"testo": "Stato più esteso del mondo: circa 3,9 milioni di km² sulla mappa, compresi i territori soggetti (record mantenuto dal 600 al 700)",
+"testo": "Stato più esteso del mondo fino al 700 (al massimo circa 3,9 milioni di km² nel 600 sulla mappa, compresi i territori soggetti)",
 "tipo": "esteso",
-"fonte": "calcolato dai confini di historical-basemaps (superfici delle istantanee del sito)"
+"fonte": "calcolato dai confini di historical-basemaps (superfici delle istantanee del sito)",
+"fino": 700
 },
 {
 "anno": 1000,
-"testo": "Stato più esteso del mondo: circa 3,0 milioni di km² sulla mappa, compresi i territori soggetti (record mantenuto dal 1000 al 1100)",
+"testo": "Stato più esteso del mondo fino al 1100 (al massimo circa 3,0 milioni di km² nel 1100 sulla mappa, compresi i territori soggetti)",
 "tipo": "esteso",
-"fonte": "calcolato dai confini di historical-basemaps (superfici delle istantanee del sito)"
-},
-{
-"anno": 1100,
-"testo": "Stato più esteso del mondo: circa 3,0 milioni di km² sulla mappa, compresi i territori soggetti (record mantenuto dal 1000 al 1100)",
-"tipo": "esteso",
-"fonte": "calcolato dai confini di historical-basemaps (superfici delle istantanee del sito)"
+"fonte": "calcolato dai confini di historical-basemaps (superfici delle istantanee del sito)",
+"fino": 1100
 },
 {
 "anno": 1400,
-"testo": "Stato più esteso del mondo: circa 10,5 milioni di km² sulla mappa, compresi i territori soggetti (record mantenuto dal 1400 al 1530)",
+"testo": "Stato più esteso del mondo fino al 1530 (al massimo circa 10,5 milioni di km² nel 1400 sulla mappa, compresi i territori soggetti)",
 "tipo": "esteso",
-"fonte": "calcolato dai confini di historical-basemaps (superfici delle istantanee del sito)"
-},
-{
-"anno": 1500,
-"testo": "Stato più esteso del mondo: circa 4,2 milioni di km² sulla mappa, compresi i territori soggetti (record mantenuto dal 1400 al 1530)",
-"tipo": "esteso",
-"fonte": "calcolato dai confini di historical-basemaps (superfici delle istantanee del sito)"
+"fonte": "calcolato dai confini di historical-basemaps (superfici delle istantanee del sito)",
+"fino": 1530
 },
 {
 "anno": -1500,
-"testo": "Stato più popoloso del mondo: circa 2,2 milioni di abitanti (record mantenuto dal 1500 a.C. al 700 a.C.)",
+"testo": "Stato più popoloso del mondo fino al 700 a.C. (al massimo circa 5,5 milioni di abitanti nel 700 a.C.)",
 "tipo": "popoloso",
-"fonte": "calcolato dalle stime di popolazione del thread economia (HYDE nei confini storici)"
-},
-{
-"anno": -1000,
-"testo": "Stato più popoloso del mondo: circa 2,8 milioni di abitanti (record mantenuto dal 1500 a.C. al 700 a.C.)",
-"tipo": "popoloso",
-"fonte": "calcolato dalle stime di popolazione del thread economia (HYDE nei confini storici)"
-},
-{
-"anno": -700,
-"testo": "Stato più popoloso del mondo: circa 5,5 milioni di abitanti (record mantenuto dal 1500 a.C. al 700 a.C.)",
-"tipo": "popoloso",
-"fonte": "calcolato dalle stime di popolazione del thread economia (HYDE nei confini storici)"
+"fonte": "calcolato dalle stime di popolazione del thread economia (HYDE nei confini storici)",
+"fino": -700
 },
 {
 "anno": -200,
-"testo": "Stato più popoloso del mondo: circa 30,1 milioni di abitanti (record mantenuto dal 200 a.C. al 400)",
+"testo": "Stato più popoloso del mondo fino al 400 (al massimo circa 57,8 milioni di abitanti nel 200)",
 "tipo": "popoloso",
-"fonte": "calcolato dalle stime di popolazione del thread economia (HYDE nei confini storici)"
-},
-{
-"anno": -1,
-"testo": "Stato più popoloso del mondo: circa 57,5 milioni di abitanti (record mantenuto dal 200 a.C. al 400)",
-"tipo": "popoloso",
-"fonte": "calcolato dalle stime di popolazione del thread economia (HYDE nei confini storici)"
-},
-{
-"anno": 200,
-"testo": "Stato più popoloso del mondo: circa 57,8 milioni di abitanti (record mantenuto dal 200 a.C. al 400)",
-"tipo": "popoloso",
-"fonte": "calcolato dalle stime di popolazione del thread economia (HYDE nei confini storici)"
-},
-{
-"anno": 400,
-"testo": "Stato più popoloso del mondo: circa 36,8 milioni di abitanti (record mantenuto dal 200 a.C. al 400)",
-"tipo": "popoloso",
-"fonte": "calcolato dalle stime di popolazione del thread economia (HYDE nei confini storici)"
+"fonte": "calcolato dalle stime di popolazione del thread economia (HYDE nei confini storici)",
+"fino": 400
 },
 {
 "anno": 600,
-"testo": "Stato più popoloso del mondo: circa 41,8 milioni di abitanti (record mantenuto dal 600 al 1200)",
+"testo": "Stato più popoloso del mondo fino al 1200 (al massimo circa 94,4 milioni di abitanti nel 1200)",
 "tipo": "popoloso",
-"fonte": "calcolato dalle stime di popolazione del thread economia (HYDE nei confini storici)"
-},
-{
-"anno": 800,
-"testo": "Stato più popoloso del mondo: circa 40,2 milioni di abitanti (record mantenuto dal 600 al 1200)",
-"tipo": "popoloso",
-"fonte": "calcolato dalle stime di popolazione del thread economia (HYDE nei confini storici)"
-},
-{
-"anno": 900,
-"testo": "Stato più popoloso del mondo: circa 39,5 milioni di abitanti (record mantenuto dal 600 al 1200)",
-"tipo": "popoloso",
-"fonte": "calcolato dalle stime di popolazione del thread economia (HYDE nei confini storici)"
-},
-{
-"anno": 1000,
-"testo": "Stato più popoloso del mondo: circa 48,1 milioni di abitanti (record mantenuto dal 600 al 1200)",
-"tipo": "popoloso",
-"fonte": "calcolato dalle stime di popolazione del thread economia (HYDE nei confini storici)"
-},
-{
-"anno": 1100,
-"testo": "Stato più popoloso del mondo: circa 80,4 milioni di abitanti (record mantenuto dal 600 al 1200)",
-"tipo": "popoloso",
-"fonte": "calcolato dalle stime di popolazione del thread economia (HYDE nei confini storici)"
-},
-{
-"anno": 1200,
-"testo": "Stato più popoloso del mondo: circa 94,4 milioni di abitanti (record mantenuto dal 600 al 1200)",
-"tipo": "popoloso",
-"fonte": "calcolato dalle stime di popolazione del thread economia (HYDE nei confini storici)"
+"fonte": "calcolato dalle stime di popolazione del thread economia (HYDE nei confini storici)",
+"fino": 1200
 },
 {
 "anno": 1400,
-"testo": "Stato più popoloso del mondo: circa 76,4 milioni di abitanti (record mantenuto dal 1400 al 1600)",
+"testo": "Stato più popoloso del mondo fino al 1600 (al massimo circa 101 milioni di abitanti nel 1600)",
 "tipo": "popoloso",
-"fonte": "calcolato dalle stime di popolazione del thread economia (HYDE nei confini storici)"
-},
-{
-"anno": 1500,
-"testo": "Stato più popoloso del mondo: circa 94,1 milioni di abitanti (record mantenuto dal 1400 al 1600)",
-"tipo": "popoloso",
-"fonte": "calcolato dalle stime di popolazione del thread economia (HYDE nei confini storici)"
-},
-{
-"anno": 1600,
-"testo": "Stato più popoloso del mondo: circa 101 milioni di abitanti (record mantenuto dal 1400 al 1600)",
-"tipo": "popoloso",
-"fonte": "calcolato dalle stime di popolazione del thread economia (HYDE nei confini storici)"
+"fonte": "calcolato dalle stime di popolazione del thread economia (HYDE nei confini storici)",
+"fino": 1600
 },
 {
 "anno": 1783,
-"testo": "Stato più popoloso del mondo: circa 264 milioni di abitanti (record mantenuto dal 1783 al 2012)",
+"testo": "Stato più popoloso del mondo fino al 2012 (al massimo circa 1,3 miliardi di abitanti nel 2012)",
 "tipo": "popoloso",
-"fonte": "calcolato dalle stime di popolazione del thread economia (HYDE nei confini storici)"
-},
-{
-"anno": 1880,
-"testo": "Stato più popoloso del mondo: circa 345 milioni di abitanti (record mantenuto dal 1783 al 2012)",
-"tipo": "popoloso",
-"fonte": "calcolato dalle stime di popolazione del thread economia (HYDE nei confini storici)"
-},
-{
-"anno": 1960,
-"testo": "Stato più popoloso del mondo: circa 652 milioni di abitanti (record mantenuto dal 1783 al 2012)",
-"tipo": "popoloso",
-"fonte": "calcolato dalle stime di popolazione del thread economia (HYDE nei confini storici)"
-},
-{
-"anno": 2012,
-"testo": "Stato più popoloso del mondo: circa 1,3 miliardi di abitanti (record mantenuto dal 1783 al 2012)",
-"tipo": "popoloso",
-"fonte": "calcolato dalle stime di popolazione del thread economia (HYDE nei confini storici)"
+"fonte": "calcolato dalle stime di popolazione del thread economia (HYDE nei confini storici)",
+"fino": 2012
 },
 {
 "anno": 1600,
-"testo": "Economia più grande del mondo: PIL di circa 122,0 miliardi di dollari (dollari 2011)",
+"testo": "Economia più grande del mondo (PIL di circa 122 miliardi di dollari, dollari 2011)",
 "tipo": "pil",
 "fonte": "calcolato dalle stime di PIL del thread economia (Maddison Project 2023)"
 },
 {
 "anno": 1783,
-"testo": "Economia più grande del mondo: PIL di circa 257,0 miliardi di dollari (dollari 2011) (record mantenuto dal 1783 al 1880)",
+"testo": "Economia più grande del mondo fino al 1880 (al massimo PIL di circa 319 miliardi di dollari nel 1878, dollari 2011)",
 "tipo": "pil",
-"fonte": "calcolato dalle stime di PIL del thread economia (Maddison Project 2023)"
-},
-{
-"anno": 1880,
-"testo": "Economia più grande del mondo: PIL di circa 319,0 miliardi di dollari (dollari 2011) (record mantenuto dal 1783 al 1880)",
-"tipo": "pil",
-"fonte": "calcolato dalle stime di PIL del thread economia (Maddison Project 2023)"
+"fonte": "calcolato dalle stime di PIL del thread economia (Maddison Project 2023)",
+"fino": 1880
 },
 {
 "anno": 700,
-"testo": "Qui si trova la città più popolosa del mondo: Xi'an (circa 1,0 milioni di abitanti) (record mantenuto dal 700 al 800)",
+"testo": "Qui si trova la città più popolosa del mondo fino al 800: Xi'an (al massimo circa 1,0 milioni di abitanti nel 700)",
 "tipo": "citta",
-"fonte": "calcolato dalle popolazioni urbane del thread economia (Chandler, Modelski, ONU)"
+"fonte": "calcolato dalle popolazioni urbane del thread economia (Chandler, Modelski, ONU)",
+"fino": 800
 },
 {
 "anno": 1100,
-"testo": "Qui si trova la città più popolosa del mondo: Kaifeng (circa 442.000 abitanti) (record mantenuto dal 1100 al 1200)",
+"testo": "Qui si trova la città più popolosa del mondo fino al 1200: Kaifeng, poi Hangzhou (al massimo circa 442.000 abitanti nel 1100)",
 "tipo": "citta",
-"fonte": "calcolato dalle popolazioni urbane del thread economia (Chandler, Modelski, ONU)"
-},
-{
-"anno": 1200,
-"testo": "Qui si trova la città più popolosa del mondo: Hangzhou (circa 255.000 abitanti) (record mantenuto dal 1100 al 1200)",
-"tipo": "citta",
-"fonte": "calcolato dalle popolazioni urbane del thread economia (Chandler, Modelski, ONU)"
+"fonte": "calcolato dalle popolazioni urbane del thread economia (Chandler, Modelski, ONU)",
+"fino": 1200
 },
 {
 "anno": 1400,
-"testo": "Qui si trova la città più popolosa del mondo: Nanchino (circa 487.000 abitanti) (record mantenuto dal 1400 al 1600)",
+"testo": "Qui si trova la città più popolosa del mondo fino al 1600: Nanchino, poi Pechino (al massimo circa 706.000 abitanti nel 1600)",
 "tipo": "citta",
-"fonte": "calcolato dalle popolazioni urbane del thread economia (Chandler, Modelski, ONU)"
-},
-{
-"anno": 1500,
-"testo": "Qui si trova la città più popolosa del mondo: Pechino (circa 672.000 abitanti) (record mantenuto dal 1400 al 1600)",
-"tipo": "citta",
-"fonte": "calcolato dalle popolazioni urbane del thread economia (Chandler, Modelski, ONU)"
-},
-{
-"anno": 1600,
-"testo": "Qui si trova la città più popolosa del mondo: Pechino (circa 706.000 abitanti) (record mantenuto dal 1400 al 1600)",
-"tipo": "citta",
-"fonte": "calcolato dalle popolazioni urbane del thread economia (Chandler, Modelski, ONU)"
+"fonte": "calcolato dalle popolazioni urbane del thread economia (Chandler, Modelski, ONU)",
+"fino": 1600
 },
 {
 "anno": 1715,
-"testo": "Qui si trova la città più popolosa del mondo: Pechino (circa 725.000 abitanti) (record mantenuto dal 1715 al 1815)",
+"testo": "Qui si trova la città più popolosa del mondo fino al 1815: Pechino (al massimo circa 1,2 milioni di abitanti nel 1815)",
 "tipo": "citta",
-"fonte": "calcolato dalle popolazioni urbane del thread economia (Chandler, Modelski, ONU)"
-},
-{
-"anno": 1815,
-"testo": "Qui si trova la città più popolosa del mondo: Pechino (circa 1,2 milioni di abitanti) (record mantenuto dal 1715 al 1815)",
-"tipo": "citta",
-"fonte": "calcolato dalle popolazioni urbane del thread economia (Chandler, Modelski, ONU)"
+"fonte": "calcolato dalle popolazioni urbane del thread economia (Chandler, Modelski, ONU)",
+"fino": 1815
 },
 {
 "anno": 1860,
-"testo": "Esercito più numeroso del mondo: circa 1,0 milioni di effettivi (record mantenuto dal 1860 al 1890)",
+"testo": "Esercito più numeroso del mondo fino al 1890 (al massimo circa 1,0 milioni di effettivi nel 1860)",
 "tipo": "esercito",
-"fonte": "calcolato da Correlates of War, National Material Capabilities 7.0"
+"fonte": "calcolato da Correlates of War, National Material Capabilities 7.0",
+"fino": 1890
 },
 {
 "anno": 1930,
-"testo": "Esercito più numeroso del mondo: circa 1,7 milioni di effettivi",
+"testo": "Esercito più numeroso del mondo (circa 1,7 milioni di effettivi)",
 "tipo": "esercito",
 "fonte": "calcolato da Correlates of War, National Material Capabilities 7.0"
 },
 {
 "anno": 1980,
-"testo": "Esercito più numeroso del mondo: circa 4,7 milioni di effettivi (record mantenuto dal 1980 al 2022)",
+"testo": "Esercito più numeroso del mondo fino al 2022 (al massimo circa 4,7 milioni di effettivi nel 1980)",
 "tipo": "esercito",
-"fonte": "calcolato da Correlates of War, National Material Capabilities 7.0"
+"fonte": "calcolato da Correlates of War, National Material Capabilities 7.0",
+"fino": 2022
 }
 ]
 },
@@ -293,21 +160,23 @@
 "primati": [
 {
 "anno": -500,
-"testo": "Stato più esteso del mondo: circa 6,0 milioni di km² sulla mappa, compresi i territori soggetti (record mantenuto dal 500 a.C. al 400 a.C.)",
+"testo": "Stato più esteso del mondo fino al 400 a.C. (al massimo circa 6,1 milioni di km² nel 400 a.C. sulla mappa, compresi i territori soggetti)",
 "tipo": "esteso",
-"fonte": "calcolato dai confini di historical-basemaps (superfici delle istantanee del sito)"
+"fonte": "calcolato dai confini di historical-basemaps (superfici delle istantanee del sito)",
+"fino": -400
 },
 {
 "anno": 500,
-"testo": "Stato più esteso del mondo: circa 3,5 milioni di km² sulla mappa, compresi i territori soggetti",
+"testo": "Stato più esteso del mondo (circa 3,5 milioni di km² sulla mappa, compresi i territori soggetti)",
 "tipo": "esteso",
 "fonte": "calcolato dai confini di historical-basemaps (superfici delle istantanee del sito)"
 },
 {
 "anno": -500,
-"testo": "Stato più popoloso del mondo: circa 16,8 milioni di abitanti (record mantenuto dal 500 a.C. al 400 a.C.)",
+"testo": "Stato più popoloso del mondo fino al 400 a.C. (al massimo circa 19,4 milioni di abitanti nel 400 a.C.)",
 "tipo": "popoloso",
-"fonte": "calcolato dalle stime di popolazione del thread economia (HYDE nei confini storici)"
+"fonte": "calcolato dalle stime di popolazione del thread economia (HYDE nei confini storici)",
+"fino": -400
 }
 ]
 },
@@ -315,13 +184,13 @@
 "primati": [
 {
 "anno": -323,
-"testo": "Stato più esteso del mondo: circa 5,0 milioni di km² sulla mappa, compresi i territori soggetti",
+"testo": "Stato più esteso del mondo (circa 5,0 milioni di km² sulla mappa, compresi i territori soggetti)",
 "tipo": "esteso",
 "fonte": "calcolato dai confini di historical-basemaps (superfici delle istantanee del sito)"
 },
 {
 "anno": -323,
-"testo": "Stato più popoloso del mondo: circa 17,5 milioni di abitanti",
+"testo": "Stato più popoloso del mondo (circa 17,5 milioni di abitanti)",
 "tipo": "popoloso",
 "fonte": "calcolato dalle stime di popolazione del thread economia (HYDE nei confini storici)"
 }
@@ -331,39 +200,30 @@
 "primati": [
 {
 "anno": -300,
-"testo": "Stato più esteso del mondo: circa 2,0 milioni di km² sulla mappa, compresi i territori soggetti (record mantenuto dal 300 a.C. al 200 a.C.)",
+"testo": "Stato più esteso del mondo fino al 200 a.C. (al massimo circa 2,8 milioni di km² nel 200 a.C. sulla mappa, compresi i territori soggetti)",
 "tipo": "esteso",
-"fonte": "calcolato dai confini di historical-basemaps (superfici delle istantanee del sito)"
+"fonte": "calcolato dai confini di historical-basemaps (superfici delle istantanee del sito)",
+"fino": -200
 },
 {
 "anno": -300,
-"testo": "Stato più popoloso del mondo: circa 20,9 milioni di abitanti",
+"testo": "Stato più popoloso del mondo (circa 20,9 milioni di abitanti)",
 "tipo": "popoloso",
 "fonte": "calcolato dalle stime di popolazione del thread economia (HYDE nei confini storici)"
 },
 {
 "anno": 1650,
-"testo": "Stato più popoloso del mondo: circa 154 milioni di abitanti (record mantenuto dal 1650 al 1715)",
+"testo": "Stato più popoloso del mondo fino al 1715 (al massimo circa 212 milioni di abitanti nel 1715)",
 "tipo": "popoloso",
-"fonte": "calcolato dalle stime di popolazione del thread economia (HYDE nei confini storici)"
-},
-{
-"anno": 1715,
-"testo": "Stato più popoloso del mondo: circa 212 milioni di abitanti (record mantenuto dal 1650 al 1715)",
-"tipo": "popoloso",
-"fonte": "calcolato dalle stime di popolazione del thread economia (HYDE nei confini storici)"
+"fonte": "calcolato dalle stime di popolazione del thread economia (HYDE nei confini storici)",
+"fino": 1715
 },
 {
 "anno": 1650,
-"testo": "Economia più grande del mondo: PIL di circa 183,3 miliardi di dollari (dollari 2011) (record mantenuto dal 1650 al 1715)",
+"testo": "Economia più grande del mondo fino al 1715 (al massimo PIL di circa 245 miliardi di dollari nel 1700, dollari 2011)",
 "tipo": "pil",
-"fonte": "calcolato dalle stime di PIL del thread economia (Maddison Project 2023)"
-},
-{
-"anno": 1715,
-"testo": "Economia più grande del mondo: PIL di circa 240,0 miliardi di dollari (dollari 2011) (record mantenuto dal 1650 al 1715)",
-"tipo": "pil",
-"fonte": "calcolato dalle stime di PIL del thread economia (Maddison Project 2023)"
+"fonte": "calcolato dalle stime di PIL del thread economia (Maddison Project 2023)",
+"fino": 1715
 }
 ]
 },
@@ -371,33 +231,17 @@
 "primati": [
 {
 "anno": -1,
-"testo": "Stato più esteso del mondo: circa 4,3 milioni di km² sulla mappa, compresi i territori soggetti (record mantenuto dal 1 a.C. al 300)",
+"testo": "Stato più esteso del mondo fino al 300 (al massimo circa 4,8 milioni di km² nel 200 sulla mappa, compresi i territori soggetti)",
 "tipo": "esteso",
-"fonte": "calcolato dai confini di historical-basemaps (superfici delle istantanee del sito)"
-},
-{
-"anno": 200,
-"testo": "Stato più esteso del mondo: circa 4,8 milioni di km² sulla mappa, compresi i territori soggetti (record mantenuto dal 1 a.C. al 300)",
-"tipo": "esteso",
-"fonte": "calcolato dai confini di historical-basemaps (superfici delle istantanee del sito)"
+"fonte": "calcolato dai confini di historical-basemaps (superfici delle istantanee del sito)",
+"fino": 300
 },
 {
 "anno": -1,
-"testo": "Qui si trova la città più popolosa del mondo: Roma (circa 792.000 abitanti) (record mantenuto dal 1 a.C. al 400)",
+"testo": "Qui si trova la città più popolosa del mondo fino al 400: Roma (al massimo circa 1,2 milioni di abitanti nel 200)",
 "tipo": "citta",
-"fonte": "calcolato dalle popolazioni urbane del thread economia (Chandler, Modelski, ONU)"
-},
-{
-"anno": 200,
-"testo": "Qui si trova la città più popolosa del mondo: Roma (circa 1,2 milioni di abitanti) (record mantenuto dal 1 a.C. al 400)",
-"tipo": "citta",
-"fonte": "calcolato dalle popolazioni urbane del thread economia (Chandler, Modelski, ONU)"
-},
-{
-"anno": 400,
-"testo": "Qui si trova la città più popolosa del mondo: Roma (circa 800.000 abitanti) (record mantenuto dal 1 a.C. al 400)",
-"tipo": "citta",
-"fonte": "calcolato dalle popolazioni urbane del thread economia (Chandler, Modelski, ONU)"
+"fonte": "calcolato dalle popolazioni urbane del thread economia (Chandler, Modelski, ONU)",
+"fino": 400
 }
 ]
 },
@@ -405,13 +249,14 @@
 "primati": [
 {
 "anno": 800,
-"testo": "Stato più esteso del mondo: circa 8,4 milioni di km² sulla mappa, compresi i territori soggetti (record mantenuto dal 800 al 900)",
+"testo": "Stato più esteso del mondo fino al 900 (al massimo circa 8,4 milioni di km² nel 800 sulla mappa, compresi i territori soggetti)",
 "tipo": "esteso",
-"fonte": "calcolato dai confini di historical-basemaps (superfici delle istantanee del sito)"
+"fonte": "calcolato dai confini di historical-basemaps (superfici delle istantanee del sito)",
+"fino": 900
 },
 {
 "anno": 900,
-"testo": "Qui si trova la città più popolosa del mondo: Baghdad (circa 900.000 abitanti)",
+"testo": "Qui si trova la città più popolosa del mondo: Baghdad (al massimo circa 900.000 abitanti)",
 "tipo": "citta",
 "fonte": "calcolato dalle popolazioni urbane del thread economia (Chandler, Modelski, ONU)"
 }
@@ -421,7 +266,7 @@
 "primati": [
 {
 "anno": 1200,
-"testo": "Stato più esteso del mondo: circa 4,3 milioni di km² sulla mappa, compresi i territori soggetti",
+"testo": "Stato più esteso del mondo (circa 4,3 milioni di km² sulla mappa, compresi i territori soggetti)",
 "tipo": "esteso",
 "fonte": "calcolato dai confini di historical-basemaps (superfici delle istantanee del sito)"
 }
@@ -431,21 +276,24 @@
 "primati": [
 {
 "anno": 1279,
-"testo": "Stato più esteso del mondo: circa 27,2 milioni di km² sulla mappa, compresi i territori soggetti (record mantenuto dal 1279 al 1300)",
+"testo": "Stato più esteso del mondo fino al 1300 (al massimo circa 27,2 milioni di km² nel 1279 sulla mappa, compresi i territori soggetti)",
 "tipo": "esteso",
-"fonte": "calcolato dai confini di historical-basemaps (superfici delle istantanee del sito)"
+"fonte": "calcolato dai confini di historical-basemaps (superfici delle istantanee del sito)",
+"fino": 1300
 },
 {
 "anno": 1279,
-"testo": "Stato più popoloso del mondo: circa 115 milioni di abitanti (record mantenuto dal 1279 al 1300)",
+"testo": "Stato più popoloso del mondo fino al 1300 (al massimo circa 115 milioni di abitanti nel 1279)",
 "tipo": "popoloso",
-"fonte": "calcolato dalle stime di popolazione del thread economia (HYDE nei confini storici)"
+"fonte": "calcolato dalle stime di popolazione del thread economia (HYDE nei confini storici)",
+"fino": 1300
 },
 {
 "anno": 1279,
-"testo": "Qui si trova la città più popolosa del mondo: Hangzhou (circa 432.000 abitanti) (record mantenuto dal 1279 al 1300)",
+"testo": "Qui si trova la città più popolosa del mondo fino al 1300: Hangzhou (al massimo circa 432.000 abitanti nel 1279)",
 "tipo": "citta",
-"fonte": "calcolato dalle popolazioni urbane del thread economia (Chandler, Modelski, ONU)"
+"fonte": "calcolato dalle popolazioni urbane del thread economia (Chandler, Modelski, ONU)",
+"fino": 1300
 }
 ]
 },
@@ -453,57 +301,37 @@
 "primati": [
 {
 "anno": 1600,
-"testo": "Stato più esteso del mondo: circa 7,0 milioni di km² sulla mappa, compresi i territori soggetti (record mantenuto dal 1600 al 2012)",
+"testo": "Stato più esteso del mondo fino al 2012 (al massimo circa 22,2 milioni di km² nel 1920 sulla mappa, compresi i territori soggetti)",
 "tipo": "esteso",
-"fonte": "calcolato dai confini di historical-basemaps (superfici delle istantanee del sito)"
-},
-{
-"anno": 1700,
-"testo": "Stato più esteso del mondo: circa 13,6 milioni di km² sulla mappa, compresi i territori soggetti (record mantenuto dal 1600 al 2012)",
-"tipo": "esteso",
-"fonte": "calcolato dai confini di historical-basemaps (superfici delle istantanee del sito)"
-},
-{
-"anno": 1800,
-"testo": "Stato più esteso del mondo: circa 16,5 milioni di km² sulla mappa, compresi i territori soggetti (record mantenuto dal 1600 al 2012)",
-"tipo": "esteso",
-"fonte": "calcolato dai confini di historical-basemaps (superfici delle istantanee del sito)"
-},
-{
-"anno": 1900,
-"testo": "Stato più esteso del mondo: circa 21,6 milioni di km² sulla mappa, compresi i territori soggetti (record mantenuto dal 1600 al 2012)",
-"tipo": "esteso",
-"fonte": "calcolato dai confini di historical-basemaps (superfici delle istantanee del sito)"
-},
-{
-"anno": 2000,
-"testo": "Stato più esteso del mondo: circa 16,6 milioni di km² sulla mappa, compresi i territori soggetti (record mantenuto dal 1600 al 2012)",
-"tipo": "esteso",
-"fonte": "calcolato dai confini di historical-basemaps (superfici delle istantanee del sito)"
+"fonte": "calcolato dai confini di historical-basemaps (superfici delle istantanee del sito)",
+"fino": 2012
 },
 {
 "anno": 1816,
-"testo": "Esercito più numeroso del mondo: circa 800.000 effettivi (record mantenuto dal 1816 al 1850)",
+"testo": "Esercito più numeroso del mondo fino al 1850 (al massimo circa 871.000 effettivi nel 1850)",
 "tipo": "esercito",
-"fonte": "calcolato da Correlates of War, National Material Capabilities 7.0"
+"fonte": "calcolato da Correlates of War, National Material Capabilities 7.0",
+"fino": 1850
 },
 {
 "anno": 1900,
-"testo": "Esercito più numeroso del mondo: circa 1,1 milioni di effettivi (record mantenuto dal 1900 al 1914)",
+"testo": "Esercito più numeroso del mondo fino al 1914 (al massimo circa 1,4 milioni di effettivi nel 1910)",
 "tipo": "esercito",
-"fonte": "calcolato da Correlates of War, National Material Capabilities 7.0"
+"fonte": "calcolato da Correlates of War, National Material Capabilities 7.0",
+"fino": 1914
 },
 {
 "anno": 1920,
-"testo": "Esercito più numeroso del mondo: circa 3,0 milioni di effettivi",
+"testo": "Esercito più numeroso del mondo (circa 3,0 milioni di effettivi)",
 "tipo": "esercito",
 "fonte": "calcolato da Correlates of War, National Material Capabilities 7.0"
 },
 {
 "anno": 1950,
-"testo": "Esercito più numeroso del mondo: circa 4,3 milioni di effettivi (record mantenuto dal 1950 al 1970)",
+"testo": "Esercito più numeroso del mondo fino al 1970 (al massimo circa 4,3 milioni di effettivi nel 1950)",
 "tipo": "esercito",
-"fonte": "calcolato da Correlates of War, National Material Capabilities 7.0"
+"fonte": "calcolato da Correlates of War, National Material Capabilities 7.0",
+"fino": 1970
 }
 ]
 },
@@ -511,39 +339,24 @@
 "primati": [
 {
 "anno": -3000,
-"testo": "Stato più popoloso del mondo: circa 530.000 abitanti (record mantenuto dal 3000 a.C. al 2000 a.C.)",
+"testo": "Stato più popoloso del mondo fino al 2000 a.C. (al massimo circa 650.000 abitanti nel 2000 a.C.)",
 "tipo": "popoloso",
-"fonte": "calcolato dalle stime di popolazione del thread economia (HYDE nei confini storici)"
+"fonte": "calcolato dalle stime di popolazione del thread economia (HYDE nei confini storici)",
+"fino": -2000
 },
 {
 "anno": -2000,
-"testo": "Stato più popoloso del mondo: circa 650.000 abitanti (record mantenuto dal 3000 a.C. al 2000 a.C.)",
-"tipo": "popoloso",
-"fonte": "calcolato dalle stime di popolazione del thread economia (HYDE nei confini storici)"
-},
-{
-"anno": -2000,
-"testo": "Qui si trova la città più popolosa del mondo: Menfi (circa 60.000 abitanti) (record mantenuto dal 2000 a.C. al 1000 a.C.)",
+"testo": "Qui si trova la città più popolosa del mondo fino al 1000 a.C.: Menfi, poi Tebe (al massimo circa 120.000 abitanti nel 1000 a.C.)",
 "tipo": "citta",
-"fonte": "calcolato dalle popolazioni urbane del thread economia (Chandler, Modelski, ONU)"
-},
-{
-"anno": -1500,
-"testo": "Qui si trova la città più popolosa del mondo: Tebe (circa 60.000 abitanti) (record mantenuto dal 2000 a.C. al 1000 a.C.)",
-"tipo": "citta",
-"fonte": "calcolato dalle popolazioni urbane del thread economia (Chandler, Modelski, ONU)"
-},
-{
-"anno": -1000,
-"testo": "Qui si trova la città più popolosa del mondo: Tebe (circa 120.000 abitanti) (record mantenuto dal 2000 a.C. al 1000 a.C.)",
-"tipo": "citta",
-"fonte": "calcolato dalle popolazioni urbane del thread economia (Chandler, Modelski, ONU)"
+"fonte": "calcolato dalle popolazioni urbane del thread economia (Chandler, Modelski, ONU)",
+"fino": -1000
 },
 {
 "anno": -200,
-"testo": "Qui si trova la città più popolosa del mondo: Alessandria d'Egitto (circa 600.000 abitanti) (record mantenuto dal 200 a.C. al 100 a.C.)",
+"testo": "Qui si trova la città più popolosa del mondo fino al 100 a.C.: Alessandria d'Egitto (al massimo circa 1,0 milioni di abitanti nel 100 a.C.)",
 "tipo": "citta",
-"fonte": "calcolato dalle popolazioni urbane del thread economia (Chandler, Modelski, ONU)"
+"fonte": "calcolato dalle popolazioni urbane del thread economia (Chandler, Modelski, ONU)",
+"fino": -100
 }
 ]
 },
@@ -551,7 +364,7 @@
 "primati": [
 {
 "anno": 500,
-"testo": "Stato più popoloso del mondo: circa 32,2 milioni di abitanti",
+"testo": "Stato più popoloso del mondo (circa 32,2 milioni di abitanti)",
 "tipo": "popoloso",
 "fonte": "calcolato dalle stime di popolazione del thread economia (HYDE nei confini storici)"
 }
@@ -561,43 +374,34 @@
 "primati": [
 {
 "anno": 1900,
-"testo": "Economia più grande del mondo: PIL di circa 585,0 miliardi di dollari (dollari 2011) (record mantenuto dal 1900 al 2012)",
+"testo": "Economia più grande del mondo fino al 2012 (al massimo PIL di circa 15,8 mila miliardi di dollari nel 2012, dollari 2011)",
 "tipo": "pil",
-"fonte": "calcolato dalle stime di PIL del thread economia (Maddison Project 2023)"
-},
-{
-"anno": 2000,
-"testo": "Economia più grande del mondo: PIL di circa 12.900,0 miliardi di dollari (dollari 2011) (record mantenuto dal 1900 al 2012)",
-"tipo": "pil",
-"fonte": "calcolato dalle stime di PIL del thread economia (Maddison Project 2023)"
+"fonte": "calcolato dalle stime di PIL del thread economia (Maddison Project 2023)",
+"fino": 2012
 },
 {
 "anno": 1815,
-"testo": "PIL pro capite più alto del mondo tra gli Stati con almeno 1 milione di abitanti: circa 2.800 dollari 2011 a testa",
+"testo": "PIL pro capite più alto del mondo tra gli Stati con almeno 1 milione di abitanti (circa 2.800 dollari 2011 a testa)",
 "tipo": "pilpc",
 "fonte": "calcolato dalle stime di PIL del thread economia (Maddison Project 2023)"
 },
 {
 "anno": 1879,
-"testo": "PIL pro capite più alto del mondo tra gli Stati con almeno 1 milione di abitanti: circa 5.710 dollari 2011 a testa (record mantenuto dal 1879 al 1994)",
+"testo": "PIL pro capite più alto del mondo tra gli Stati con almeno 1 milione di abitanti fino al 1994 (al massimo circa 38.780 dollari 2011 a testa nel 1994)",
 "tipo": "pilpc",
-"fonte": "calcolato dalle stime di PIL del thread economia (Maddison Project 2023)"
+"fonte": "calcolato dalle stime di PIL del thread economia (Maddison Project 2023)",
+"fino": 1994
 },
 {
-"anno": 1960,
-"testo": "PIL pro capite più alto del mondo tra gli Stati con almeno 1 milione di abitanti: circa 18.040 dollari 2011 a testa (record mantenuto dal 1879 al 1994)",
-"tipo": "pilpc",
-"fonte": "calcolato dalle stime di PIL del thread economia (Maddison Project 2023)"
-},
-{
-"anno": 1914,
-"testo": "Qui si trova la città più popolosa del mondo: Filadelfia (circa 17,6 milioni di abitanti) (record mantenuto dal 1914 al 1945)",
+"anno": 1930,
+"testo": "Qui si trova la città più popolosa del mondo fino al 1945: New York (al massimo circa 11,4 milioni di abitanti nel 1945)",
 "tipo": "citta",
-"fonte": "calcolato dalle popolazioni urbane del thread economia (Chandler, Modelski, ONU)"
+"fonte": "calcolato dalle popolazioni urbane del thread economia (Chandler, Modelski, ONU)",
+"fino": 1945
 },
 {
 "anno": 1943,
-"testo": "Esercito più numeroso del mondo: circa 9,0 milioni di effettivi",
+"testo": "Esercito più numeroso del mondo (circa 9,0 milioni di effettivi)",
 "tipo": "esercito",
 "fonte": "calcolato da Correlates of War, National Material Capabilities 7.0"
 }
@@ -607,21 +411,17 @@
 "primati": [
 {
 "anno": 1600,
-"testo": "PIL pro capite più alto del mondo tra gli Stati con almeno 1 milione di abitanti: circa 2.960 dollari 2011 a testa (record mantenuto dal 1600 al 1700)",
+"testo": "PIL pro capite più alto del mondo tra gli Stati con almeno 1 milione di abitanti fino al 1700 (al massimo circa 4.230 dollari 2011 a testa nel 1650)",
 "tipo": "pilpc",
-"fonte": "calcolato dalle stime di PIL del thread economia (Maddison Project 2023)"
-},
-{
-"anno": 1700,
-"testo": "PIL pro capite più alto del mondo tra gli Stati con almeno 1 milione di abitanti: circa 3.320 dollari 2011 a testa (record mantenuto dal 1600 al 1700)",
-"tipo": "pilpc",
-"fonte": "calcolato dalle stime di PIL del thread economia (Maddison Project 2023)"
+"fonte": "calcolato dalle stime di PIL del thread economia (Maddison Project 2023)",
+"fino": 1700
 },
 {
 "anno": 1783,
-"testo": "PIL pro capite più alto del mondo tra gli Stati con almeno 1 milione di abitanti: circa 4.110 dollari 2011 a testa (record mantenuto dal 1783 al 1800)",
+"testo": "PIL pro capite più alto del mondo tra gli Stati con almeno 1 milione di abitanti fino al 1800 (al massimo circa 4.110 dollari 2011 a testa nel 1800)",
 "tipo": "pilpc",
-"fonte": "calcolato dalle stime di PIL del thread economia (Maddison Project 2023)"
+"fonte": "calcolato dalle stime di PIL del thread economia (Maddison Project 2023)",
+"fino": 1800
 }
 ]
 },
@@ -629,7 +429,7 @@
 "primati": [
 {
 "anno": 1715,
-"testo": "PIL pro capite più alto del mondo tra gli Stati con almeno 1 milione di abitanti: circa 2.480 dollari 2011 a testa",
+"testo": "PIL pro capite più alto del mondo tra gli Stati con almeno 1 milione di abitanti (circa 2.480 dollari 2011 a testa)",
 "tipo": "pilpc",
 "fonte": "calcolato dalle stime di PIL del thread economia (Maddison Project 2023)"
 }
@@ -639,15 +439,17 @@
 "primati": [
 {
 "anno": 1871,
-"testo": "PIL pro capite più alto del mondo tra gli Stati con almeno 1 milione di abitanti: circa 5.250 dollari 2011 a testa (record mantenuto dal 1871 al 1878)",
+"testo": "PIL pro capite più alto del mondo tra gli Stati con almeno 1 milione di abitanti fino al 1878 (al massimo circa 5.380 dollari 2011 a testa nel 1878)",
 "tipo": "pilpc",
-"fonte": "calcolato dalle stime di PIL del thread economia (Maddison Project 2023)"
+"fonte": "calcolato dalle stime di PIL del thread economia (Maddison Project 2023)",
+"fino": 1878
 },
 {
 "anno": 1871,
-"testo": "Qui si trova la città più popolosa del mondo: Londra (circa 3,9 milioni di abitanti) (record mantenuto dal 1871 al 1900)",
+"testo": "Qui si trova la città più popolosa del mondo fino al 1920: Londra (al massimo circa 7,6 milioni di abitanti nel 1920)",
 "tipo": "citta",
-"fonte": "calcolato dalle popolazioni urbane del thread economia (Chandler, Modelski, ONU)"
+"fonte": "calcolato dalle popolazioni urbane del thread economia (Chandler, Modelski, ONU)",
+"fino": 1920
 }
 ]
 },
@@ -655,7 +457,7 @@
 "primati": [
 {
 "anno": 2000,
-"testo": "PIL pro capite più alto del mondo tra gli Stati con almeno 1 milione di abitanti: circa 53.980 dollari 2011 a testa",
+"testo": "PIL pro capite più alto del mondo tra gli Stati con almeno 1 milione di abitanti (circa 53.980 dollari 2011 a testa)",
 "tipo": "pilpc",
 "fonte": "calcolato dalle stime di PIL del thread economia (Maddison Project 2023)"
 }
@@ -665,9 +467,10 @@
 "primati": [
 {
 "anno": 2010,
-"testo": "PIL pro capite più alto del mondo tra gli Stati con almeno 1 milione di abitanti: circa 134.870 dollari 2011 a testa (record mantenuto dal 2010 al 2012)",
+"testo": "PIL pro capite più alto del mondo tra gli Stati con almeno 1 milione di abitanti fino al 2012 (al massimo circa 154.340 dollari 2011 a testa nel 2012)",
 "tipo": "pilpc",
-"fonte": "calcolato dalle stime di PIL del thread economia (Maddison Project 2023)"
+"fonte": "calcolato dalle stime di PIL del thread economia (Maddison Project 2023)",
+"fino": 2012
 }
 ]
 },
@@ -675,9 +478,10 @@
 "primati": [
 {
 "anno": -323,
-"testo": "Qui si trova la città più popolosa del mondo: Cartagine (circa 431.000 abitanti) (record mantenuto dal 323 a.C. al 300 a.C.)",
+"testo": "Qui si trova la città più popolosa del mondo fino al 300 a.C.: Cartagine (al massimo circa 500.000 abitanti nel 300 a.C.)",
 "tipo": "citta",
-"fonte": "calcolato dalle popolazioni urbane del thread economia (Chandler, Modelski, ONU)"
+"fonte": "calcolato dalle popolazioni urbane del thread economia (Chandler, Modelski, ONU)",
+"fino": -300
 }
 ]
 },
@@ -685,9 +489,10 @@
 "primati": [
 {
 "anno": 500,
-"testo": "Qui si trova la città più popolosa del mondo: Istanbul (circa 500.000 abitanti) (record mantenuto dal 500 al 600)",
+"testo": "Qui si trova la città più popolosa del mondo fino al 600: Istanbul (al massimo circa 600.000 abitanti nel 600)",
 "tipo": "citta",
-"fonte": "calcolato dalle popolazioni urbane del thread economia (Chandler, Modelski, ONU)"
+"fonte": "calcolato dalle popolazioni urbane del thread economia (Chandler, Modelski, ONU)",
+"fino": 600
 }
 ]
 },
@@ -695,7 +500,7 @@
 "primati": [
 {
 "anno": 1000,
-"testo": "Qui si trova la città più popolosa del mondo: Baghdad (circa 1,5 milioni di abitanti)",
+"testo": "Qui si trova la città più popolosa del mondo: Baghdad (al massimo circa 1,5 milioni di abitanti)",
 "tipo": "citta",
 "fonte": "calcolato dalle popolazioni urbane del thread economia (Chandler, Modelski, ONU)"
 }
@@ -705,9 +510,10 @@
 "primati": [
 {
 "anno": 1650,
-"testo": "Qui si trova la città più popolosa del mondo: Istanbul (circa 700.000 abitanti) (record mantenuto dal 1650 al 1700)",
+"testo": "Qui si trova la città più popolosa del mondo fino al 1700: Istanbul (al massimo circa 700.000 abitanti nel 1650)",
 "tipo": "citta",
-"fonte": "calcolato dalle popolazioni urbane del thread economia (Chandler, Modelski, ONU)"
+"fonte": "calcolato dalle popolazioni urbane del thread economia (Chandler, Modelski, ONU)",
+"fino": 1700
 }
 ]
 },
@@ -715,15 +521,10 @@
 "primati": [
 {
 "anno": 1960,
-"testo": "Qui si trova la città più popolosa del mondo: Tokyo (circa 16,7 milioni di abitanti) (record mantenuto dal 1960 al 2012)",
+"testo": "Qui si trova la città più popolosa del mondo fino al 2012: Tokyo (al massimo circa 35,8 milioni di abitanti nel 2012)",
 "tipo": "citta",
-"fonte": "calcolato dalle popolazioni urbane del thread economia (Chandler, Modelski, ONU)"
-},
-{
-"anno": 2012,
-"testo": "Qui si trova la città più popolosa del mondo: Tokyo (circa 35,8 milioni di abitanti) (record mantenuto dal 1960 al 2012)",
-"tipo": "citta",
-"fonte": "calcolato dalle popolazioni urbane del thread economia (Chandler, Modelski, ONU)"
+"fonte": "calcolato dalle popolazioni urbane del thread economia (Chandler, Modelski, ONU)",
+"fino": 2012
 }
 ]
 },
@@ -731,7 +532,7 @@
 "primati": [
 {
 "anno": 1918,
-"testo": "Esercito più numeroso del mondo: circa 8,0 milioni di effettivi",
+"testo": "Esercito più numeroso del mondo (circa 8,0 milioni di effettivi)",
 "tipo": "esercito",
 "fonte": "calcolato da Correlates of War, National Material Capabilities 7.0"
 }
@@ -741,7 +542,7 @@
 "primati": [
 {
 "anno": 1940,
-"testo": "Esercito più numeroso del mondo: circa 5,0 milioni di effettivi",
+"testo": "Esercito più numeroso del mondo (circa 5,0 milioni di effettivi)",
 "tipo": "esercito",
 "fonte": "calcolato da Correlates of War, National Material Capabilities 7.0"
 }

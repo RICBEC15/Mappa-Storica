@@ -52,6 +52,7 @@ if(MAN.geo.length)info.push(`geografia storica: ${MAN.geo.length} istantanee`);
 // slide
 const S=path.join(IN,'slide','slide.js');
 if(fs.existsSync(S)){fs.copyFileSync(S,path.join(OUT,'slide.js'));info.push('generatore di slide: presente')}else fs.writeFileSync(path.join(OUT,'slide.js'),'/* nessun generatore esterno: il sito usa quello interno */\n');
+const SB=path.join(IN,'slide','slide_biblioteca.js');if(fs.existsSync(SB)){fs.copyFileSync(SB,path.join(OUT,'slide_biblioteca.js'));info.push('biblioteca di slide: presente')}
 X.manifest=MAN;
 fs.writeFileSync(path.join(OUT,'ext.js'),Object.entries(X).map(([k,v])=>`EXTDATA(${JSON.stringify(k)},${JSON.stringify(v)});`).join('\n')+'\n');
 const size=fs.readdirSync(OUT).reduce((t,f)=>t+fs.statSync(path.join(OUT,f)).size,0);

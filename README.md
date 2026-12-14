@@ -1,5 +1,7 @@
 # Mappa storica · Atlante del tempo
 
+**👉 Apri il sito: https://ricbec15.github.io/Mappa-Storica/**
+
 Atlante storico interattivo del mondo su mappa OpenStreetMap, con un cursore temporale dal 4000 a.C. a oggi.
 
 Sposti il cursore sull'epoca che ti interessa, clicchi un territorio e leggi la scheda del paese: confini, popolazione, PIL, PIL pro capite, esercito, capi di Stato, persone importanti, economia, vie di commercio, alleanze e guerre, primati, città con la loro età. Ogni dato riporta la fonte e il livello di affidabilità.
@@ -12,7 +14,7 @@ Sposti il cursore sull'epoca che ti interessa, clicchi un territorio e leggi la 
 - **Il mondo nell'anno**: Stati più estesi, città più popolose, economie più grandi, primati, vie di commercio attive, guerre dell'epoca.
 - **Città** con popolazione nelle varie epoche (cerchi proporzionali) e colore per età.
 - **Vie di commercio** per epoca: dalla rotta Indo-Mesopotamia alla Via della seta, alla Lega anseatica, al commercio atlantico, fino alle rotte dei container.
-- **Testi e slide**: genera una presentazione su un paese, una città, una guerra o una crisi economica, scaricabile in PowerPoint (.pptx) o come immagini PNG, più un testo in Markdown.
+- **Testi e slide**: genera una presentazione su un paese, una città, una regione, una guerra o una crisi economica, scaricabile in PowerPoint (.pptx), come immagini PNG (anche in un unico .zip) e come testo in Markdown o Word (.docx).
 - Ricerca di paesi, imperi e città; nomi degli Stati tradotti in italiano.
 
 ## Come aprirlo

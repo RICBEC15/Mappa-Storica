@@ -59,7 +59,7 @@ AGGREGATI = re.compile(r'civilization|city-states|[a-z] states$|kingdoms$|princi
 # errori noti del dataset dei confini: nomi fuori dal loro periodo o attribuiti allo Stato sbagliato
 NON_PRIMA = {'Kushan Empire': 30}          # a -100 il poligono è dei Yuezhi
 NON_DOPO = {'Chagatai Khanate': 1350}      # diviso dal 1347; nel 1400-1500 il poligono copre tutta la steppa
-RIASSEGNA = {('Great Khanate', 1400): 'cina'}   # nel 1400 la Cina dei Ming è ancora etichettata come Yuan
+RIASSEGNA = {('Great Khanate', 1400): 'cina', ('Ming Chinese Empire', 1400): 'cina'}  # nel 1400 la Cina dei Ming era etichettata come Yuan (il sito ora la rinomina)
 
 
 def stato(n, y=None):
@@ -79,12 +79,6 @@ def valido(k, y):
     return (a is None or y >= a) and (b is None or y <= b)
 
 
-def finestra(y):
-    """Distanza entro cui il sito mostra un primato (app.js: max(50, tolOf(anno)/2))."""
-    tol = 300 if y < 0 else 200 if y < 1000 else 100 if y < 1800 else 30 if y < 1950 else 15
-    return max(50, tol / 2)
-
-
 def fy(a):
     return f'{-a} a.C.' if a < 0 else str(a)
 
@@ -96,8 +90,10 @@ def num(v, dec=0):
 
 def grande(v, unita=''):
     """v in unità semplici → testo italiano arrotondato."""
+    if v >= 1e12:
+        return f'{num(v / 1e12, 1)} mila miliardi{unita}'
     if v >= 1e9:
-        return f'{num(v / 1e9, 1)} miliardi{unita}'
+        return f'{num(v / 1e9, 1 if v < 1e11 else 0)} miliardi{unita}'
     if v >= 1e6:
         return f'{num(v / 1e6, 1 if v < 1e8 else 0)} milioni{unita}'
     if v >= 10000:
@@ -177,8 +173,17 @@ for ys in sorted(ECO, key=int):
 
 
 # 5. città più popolosa del mondo
-def pop_citta(c, y):
+def serie_pulita(c):
+    """Toglie i valori isolati 3 volte più grandi o più piccoli dei vicini (refusi, es. Filadelfia 1914)."""
     pts = sorted((a, v) for a, v in c.get('pop') or [] if v)
+    ok = [p for j, p in enumerate(pts)
+          if not (0 < j < len(pts) - 1 and (p[1] > 3 * max(pts[j - 1][1], pts[j + 1][1]) or
+                                            p[1] < min(pts[j - 1][1], pts[j + 1][1]) / 3))]
+    return ok
+
+
+def pop_citta(c, y):
+    pts = c['_pts']
     if not pts:
         return None
     for (a0, v0), (a1, v1) in zip(pts, pts[1:]):
@@ -194,6 +199,8 @@ def istantanea(y):
     return [(shape(f['geometry']), f['properties']) for f in g['features'] if f.get('geometry')]
 
 
+for c in CITTA:
+    c['_pts'] = serie_pulita(c)
 for y in ANNI:
     if y < -3000:
         continue
@@ -234,21 +241,46 @@ for y in anni_es:
         k, v = max(tot.items(), key=lambda kv: kv[1])
         serie['esercito'].append((y, k, v))
 
-TESTI = {
-    'esteso': (lambda v: f'Stato più esteso del mondo: circa {grande(v, " di km²")} sulla mappa, compresi i territori soggetti',
-               "calcolato dai confini di historical-basemaps (superfici delle istantanee del sito)"),
-    'popoloso': (lambda v: f'Stato più popoloso del mondo: circa {grande(v * 1e6, " di abitanti")}',
-                 'calcolato dalle stime di popolazione del thread economia (HYDE nei confini storici)'),
-    'pil': (lambda v: f'Economia più grande del mondo: PIL di circa {grande(v * 1e9, " di dollari")} (dollari 2011)',
-            'calcolato dalle stime di PIL del thread economia (Maddison Project 2023)'),
-    'pilpc': (lambda v: f'PIL pro capite più alto del mondo tra gli Stati con almeno 1 milione di abitanti: '
-                        f'circa {num(round(v, -1))} dollari 2011 a testa',
-              'calcolato dalle stime di PIL del thread economia (Maddison Project 2023)'),
-    'citta': (lambda v: f'Qui si trova la città più popolosa del mondo: {v[0]} (circa {grande(v[1], " di abitanti")})',
-              'calcolato dalle popolazioni urbane del thread economia (Chandler, Modelski, ONU)'),
-    'esercito': (lambda v: f'Esercito più numeroso del mondo: circa {grande(v, " di effettivi")}',
-                 'calcolato da Correlates of War, National Material Capabilities 7.0'),
+FONTI = {
+    'esteso': 'calcolato dai confini di historical-basemaps (superfici delle istantanee del sito)',
+    'popoloso': 'calcolato dalle stime di popolazione del thread economia (HYDE nei confini storici)',
+    'pil': 'calcolato dalle stime di PIL del thread economia (Maddison Project 2023)',
+    'pilpc': 'calcolato dalle stime di PIL del thread economia (Maddison Project 2023)',
+    'citta': 'calcolato dalle popolazioni urbane del thread economia (Chandler, Modelski, ONU)',
+    'esercito': 'calcolato da Correlates of War, National Material Capabilities 7.0',
 }
+
+
+def testo(tipo, pts, y0, y1):
+    """Una frase per tutto il periodo in cui lo stesso Stato ha tenuto il record."""
+    fino = f' fino al {fy(y1)}' if y1 > y0 else ''
+    if tipo == 'citta':
+        nomi = []
+        for _, (c, _) in pts:
+            if c not in nomi:
+                nomi.append(c)
+        ym, (cm, vm) = max(pts, key=lambda p: p[1][1])
+        quando = f' nel {fy(ym)}' if y1 > y0 else ''
+        return (f'Qui si trova la città più popolosa del mondo{fino}: {", poi ".join(nomi)} '
+                f'(al massimo circa {grande(vm, " di abitanti")}{quando})')
+    ym, vm = max(pts, key=lambda p: p[1])
+    quando = f' nel {fy(ym)}' if y1 > y0 else ''
+    mx = 'al massimo ' if y1 > y0 else ''
+    if tipo == 'esteso':
+        return (f'Stato più esteso del mondo{fino} ({mx}circa {grande(vm, " di km²")}{quando} sulla mappa, '
+                f'compresi i territori soggetti)')
+    if tipo == 'popoloso':
+        return f'Stato più popoloso del mondo{fino} ({mx}circa {grande(vm * 1e6, " di abitanti")}{quando})'
+    if tipo == 'pil':
+        return (f'Economia più grande del mondo{fino} ({mx}PIL di circa {grande(vm * 1e9, " di dollari")}'
+                f'{quando}, dollari 2011)')
+    if tipo == 'pilpc':
+        return (f'PIL pro capite più alto del mondo tra gli Stati con almeno 1 milione di abitanti{fino} '
+                f'({mx}circa {num(round(vm, -1))} dollari 2011 a testa{quando})')
+    if tipo == 'esercito':
+        return f'Esercito più numeroso del mondo{fino} ({mx}circa {grande(vm, " di effettivi")}{quando})'
+    raise ValueError(tipo)
+
 
 uscita = defaultdict(lambda: {'primati': []})
 for tipo, s in serie.items():
@@ -259,21 +291,13 @@ for tipo, s in serie.items():
             runs[-1][1].append((y, v))
         else:
             runs.append((k, [(y, v)]))
-    f, fonte = TESTI[tipo]
+    # una voce per periodo: "anno" = prima istantanea col record, "fino" = ultima (se diversa)
     for k, pts in runs:
         y0, y1 = pts[0][0], pts[-1][0]
-        per = f' (record mantenuto dal {fy(y0)} al {fy(y1)})' if y1 > y0 else ''
-        # il sito mostra un primato a circa ±finestra(anno) anni: tengo il minimo di voci che copre tutto il periodo
-        scelti = [0]
-        for j in range(1, len(pts)):
-            L = pts[scelti[-1]][0]
-            fuori = (pts[j + 1][0] - finestra(pts[j + 1][0]) > L + finestra(L)) if j + 1 < len(pts) \
-                else pts[j][0] > L + finestra(L)
-            if fuori:
-                scelti.append(j)
-        for j in scelti:
-            y, v = pts[j]
-            uscita[k]['primati'].append({'anno': y, 'testo': f(v) + per, 'tipo': tipo, 'fonte': fonte})
+        voce = {'anno': y0, 'testo': testo(tipo, pts, y0, y1), 'tipo': tipo, 'fonte': FONTI[tipo]}
+        if y1 > y0:
+            voce['fino'] = y1
+        uscita[k]['primati'].append(voce)
 
 tmp = OUT + '.tmp'
 json.dump(uscita, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
