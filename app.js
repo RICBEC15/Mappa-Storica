@@ -112,14 +112,15 @@ function worldPop(y){for(let i=1;i<WPOP.length;i++)if(y<=WPOP[i][0]){const[a,pa]
 
 /* ---------- mappa ---------- */
 const map=L.map('map',{worldCopyJump:true,minZoom:2,maxZoom:8,zoomSnap:.5,preferCanvas:true}).setView([35,30],3);
-const BASES={carto:['https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png','© OpenStreetMap contributors © CARTO'],osm:['https://tile.openstreetmap.org/{z}/{x}/{y}.png','© OpenStreetMap contributors']};
+const BASES={osm:['https://tile.openstreetmap.org/{z}/{x}/{y}.png','© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors'],carto:['https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png','© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors © CARTO']};
+map.attributionControl.setPrefix(false);
 let tiles=null,tilesOk=false;
 const landLayer=L.geoJSON(LAND,{interactive:false,style:{fillColor:'#efeee8',fillOpacity:1,color:'#b9b6a8',weight:.6}}).addTo(map);
 function setBase(k){if(tiles){map.removeLayer(tiles);tiles=null}tilesOk=false;landLayer.setStyle({fillOpacity:1});
   if(k!=='none'){tiles=L.tileLayer(BASES[k][0],{attribution:BASES[k][1]+' · Confini: historical-basemaps (A. Ourednik)',subdomains:'abcd',maxZoom:19}).addTo(map);tiles.bringToBack();
     tiles.on('tileload',()=>{if(!tilesOk){tilesOk=true;landLayer.setStyle({fillOpacity:0,opacity:0});legend()}})}}
 setTimeout(()=>{if(tiles&&!tilesOk)legend()},5000);
-setBase('carto');
+const BASE0=location.protocol==='file:'?'carto':'osm';setBase(BASE0);$('#base').value=BASE0;
 map.createPane('raster');map.getPane('raster').style.zIndex=350;map.getPane('raster').style.pointerEvents='none';
 let rasterLayer=null;
 function denRasterYear(){const ys=(MAN.densita||[]).filter(y=>y<=DY);return ys.length?Math.max(...ys):null}
@@ -576,7 +577,7 @@ async function pptx(){
 
 /* ---------- fonti ---------- */
 $('#p-fonti').innerHTML=`<h2 style="font-size:26px">Fonti e metodo</h2>
-<div class="sec"><h3>Mappa e confini</h3><ul class="l"><li>Mappa di base: OpenStreetMap (© contributori OpenStreetMap, ODbL), stile chiaro di CARTO.</li><li>Confini storici: <a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noopener">historical-basemaps</a> di André Ourednik, licenza GPL-3.0: 55 istantanee dal 4000 a.C. al 2012, semplificate per il web. Per un anno qualsiasi il sito mostra l'istantanea più vicina precedente.</li><li>Il campo "soggetto a" del dataset distingue controllo diretto e Stati dipendenti (colonie, vassalli, fantoccio).</li></ul></div>
+<div class="sec"><h3>Mappa e confini</h3><ul class="l"><li>Mappa di base: OpenStreetMap, stile standard (© contributori OpenStreetMap, ODbL); in alternativa lo stile chiaro di CARTO, senza nomi moderni. La mappa è mostrata con la libreria Leaflet.</li><li>Confini storici: <a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noopener">historical-basemaps</a> di André Ourednik, licenza GPL-3.0: 55 istantanee dal 4000 a.C. al 2012, semplificate per il web. Per un anno qualsiasi il sito mostra l'istantanea più vicina precedente.</li><li>Il campo "soggetto a" del dataset distingue controllo diretto e Stati dipendenti (colonie, vassalli, fantoccio).</li></ul></div>
 <div class="sec"><h3>Economia e popolazione</h3><ul class="l"><li>PIL e PIL pro capite: Maddison Project Database e A. Maddison, Contours of the World Economy, in dollari internazionali 1990 (Geary-Khamis). Prima del 1820 sono ricostruzioni.</li><li>Antichità: Scheidel, Friesen, McEvedy & Jones e storiografia indicata in ogni scheda.</li><li>Popolazione mondiale: McEvedy & Jones, HYDE e ONU.</li><li>Città: Chandler (1987), Modelski (2003), Reba et al. (2016), ONU World Urbanization Prospects dal 1950 (agglomerati urbani).</li><li>Territorio fisico: percentuali indicative dello Stato attuale (FAO, Banca Mondiale).</li></ul></div>
 <div class="sec"><h3>Affidabilità</h3><p>${badge('alta')} statistiche ufficiali recenti</p><p>${badge('media')} ricostruzioni 1820–1950</p><p>${badge('bassa')} stime 1000–1820</p><p>${badge('molto bassa')} antichità: ordini di grandezza</p><p><span class="badge b-calc">calcolata</span> calcolata dal sito sui confini (superfici, massima espansione, età nel dataset)</p><p><span class="badge b-ia">Generato da IA</span> scritto da Claude su richiesta: da verificare</p></div>
 <div class="sec"><h3>Limiti</h3><p class="note">Le schede complete sono ${ENT.length}; gli altri ${fmtN(Object.keys(NAMES).length)} Stati e culture del dataset hanno i dati calcolati dai confini. I nomi nel dataset dei confini sono in inglese. Le superfici sono calcolate su confini semplificati e possono differire di qualche punto percentuale.</p></div>`;

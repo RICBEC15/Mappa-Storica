@@ -29,7 +29,7 @@ Se un giorno GitHub Pages risultasse spento: **Settings → Pages → Source: De
 
 | Dato | Fonte | Licenza |
 |---|---|---|
-| Mappa di base | © contributori OpenStreetMap, stile CARTO | ODbL |
+| Mappa di base | OpenStreetMap, stile standard (in alternativa lo stile chiaro CARTO senza nomi moderni), mostrata con la libreria Leaflet | ODbL |
 | Confini storici | [historical-basemaps](https://github.com/aourednik/historical-basemaps) di André Ourednik, semplificati per il web | GPL-3.0 (testo in `data/LICENSE-historical-basemaps-GPL-3.0.txt`) |
 | Popolazione entro i confini di ogni epoca | HYDE 3.3 (griglia 5'), sommata dentro i confini storici | CC BY 4.0 |
 | PIL e PIL pro capite | Maddison Project Database 2023 (dollari internazionali 2011, pesati sui paesi attuali compresi nei confini); A. Maddison, *Contours of the World Economy* (dollari 1990) per le schede | CC BY 4.0 |
